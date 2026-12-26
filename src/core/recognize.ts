@@ -30,7 +30,8 @@ function negatedSpans(text: string): [number, number][] {
   })
 }
 
-export function recognize(brief: string): Recognition {
+/** `added` are features picked by hand. They win over a negation in the text. */
+export function recognize(brief: string, added: readonly string[] = []): Recognition {
   const text = fold(brief)
   const negated = negatedSpans(text)
   const marks: Mark[] = []
@@ -47,6 +48,10 @@ export function recognize(brief: string): Recognition {
   }
   // "No login" wins over another mention of login in the same brief.
   excluded.forEach((id) => found.delete(id))
+  for (const id of added) {
+    excluded.delete(id)
+    found.add(id)
+  }
 
   const addedFor: Record<string, string[]> = {}
   for (const id of found) {

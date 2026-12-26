@@ -1,14 +1,14 @@
 import { useEffect, useState } from 'react'
 import { HOURLY_RATE } from '../core/estimate'
+import { contactUrl } from '../share/contact'
 import { toHash } from '../share/link'
 import { toMarkdown } from '../share/markdown'
 import { useStore } from './store'
 import { useT } from './useT'
 
-const CONTACT = { pl: 'https://jyn.com.pl/#kontakt', en: 'https://jyn.com.pl/en/#contact' }
-
 export function Actions({ ids }: { ids: string[] }) {
-  const { lang, t } = useT()
+  const { t } = useT()
+  const scope = useStore()
   const [message, setMessage] = useState<'copied' | 'copyFailed' | null>(null)
 
   useEffect(() => {
@@ -25,24 +25,17 @@ export function Actions({ ids }: { ids: string[] }) {
       setMessage('copyFailed')
     }
   }
-  const link = () => `${location.origin}${location.pathname}${toHash(useStore.getState())}`
-  const markdown = () => toMarkdown(useStore.getState(), ids)
+  const appUrl = `${location.origin}${location.pathname}`
 
   return (
     <div className="actions">
-      <a
-        className="primary"
-        href={CONTACT[lang]}
-        target="_blank"
-        rel="noopener"
-        onClick={() => copy(`${markdown()}\n\n${link()}`)}
-      >
+      <a className="primary" href={contactUrl(scope, ids, appUrl)} target="_blank" rel="noopener">
         {t('contact')}
       </a>
-      <button type="button" onClick={() => copy(markdown())}>
+      <button type="button" onClick={() => copy(toMarkdown(scope, ids))}>
         {t('copy')}
       </button>
-      <button type="button" onClick={() => copy(link())}>
+      <button type="button" onClick={() => copy(`${appUrl}${toHash(scope)}`)}>
         {t('copyLink')}
       </button>
       <p role="status">{message && t(message)}</p>

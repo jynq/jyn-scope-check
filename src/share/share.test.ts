@@ -1,4 +1,5 @@
 import { describe, expect, it } from 'vitest'
+import { contactUrl } from './contact'
 import { fromHash, MAX_BRIEF, toHash, type Scope } from './link'
 import { toMarkdown } from './markdown'
 
@@ -7,6 +8,7 @@ const scope: Scope = {
   brief: 'panel ról & „eksport” #1 100%',
   answers: { 'roles.custom': 'yes', 'roles.api': 'no' },
   off: ['export'],
+  added: ['map'],
 }
 
 describe('link', () => {
@@ -22,7 +24,13 @@ describe('link', () => {
       brief: 'x',
       answers: { 'roles.custom': 'yes' },
       off: [],
+      added: [],
     })
+  })
+
+  it('keeps a scope picked by hand, without any text', () => {
+    const picked = { ...scope, brief: '', off: [] }
+    expect(fromHash(toHash(picked))).toEqual(picked)
   })
 
   it('cuts an oversized brief', () => {
@@ -37,5 +45,24 @@ describe('markdown', () => {
     expect(md).toContain('- [ ] Macierz uprawnień')
     expect(md).toContain('Czy klient może tworzyć własne role? **Tak**')
     expect(md).not.toContain('Eksport')
+  })
+})
+
+describe('contact link', () => {
+  const read = (url: string) => new URLSearchParams(new URL(url).hash.slice(1))
+
+  it('carries the scope and a link that brings it back', () => {
+    const url = contactUrl(scope, ['roles'], 'https://scope-check.jyn.com.pl/')
+    expect(url).toMatch(/^https:\/\/jyn\.com\.pl\/#/)
+    const message = read(url).get('message')!
+    expect(message).toContain(scope.brief)
+    expect(message).toContain('24–32 godz., od 2400 zł netto')
+    expect(message).toContain('- Czy klient może tworzyć własne role? Tak')
+    expect(fromHash(new URL(message.split(' ').at(-1)!).hash)).toEqual(scope)
+  })
+
+  it('picks the topic from the scope', () => {
+    expect(read(contactUrl(scope, ['roles'], '')).get('topic')).toBe('app')
+    expect(read(contactUrl({ ...scope, lang: 'en' }, ['landing'], '')).get('topic')).toBe('website')
   })
 })

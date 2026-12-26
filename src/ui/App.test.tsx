@@ -8,7 +8,7 @@ beforeEach(() => {
   vi.stubGlobal('matchMedia', () => ({ matches: false, addEventListener() {}, removeEventListener() {} }))
   localStorage.clear()
   document.documentElement.dataset.theme = 'light'
-  useStore.setState({ lang: 'pl', brief: 'panel ról z eksportem CSV i filtrowaniem', answers: {}, off: [] })
+  useStore.setState({ lang: 'pl', brief: 'panel ról z eksportem CSV i filtrowaniem', answers: {}, off: [], added: [] })
   render(<App />)
 })
 
@@ -51,4 +51,24 @@ it('asks for more when the brief is vague', async () => {
   await userEvent.type(screen.getByRole('textbox'), 'chcę nowoczesną stronę')
   expect(screen.getByText(/Nie widzę tu jeszcze konkretnej funkcji/)).toBeInTheDocument()
   expect(screen.queryByText('Razem')).not.toBeInTheDocument()
+})
+
+it('builds a scope from the list alone', async () => {
+  const user = userEvent.setup()
+  await user.clear(screen.getByRole('textbox'))
+  const chip = screen.getByRole('button', { name: 'Eksport do pliku', hidden: true })
+  await user.click(chip)
+  expect(chip).toHaveAttribute('aria-pressed', 'true')
+  // The list is added because an export needs it.
+  expect(screen.getByRole('checkbox', { name: 'Uwzględnij: Lista danych' })).toBeChecked()
+  expect(total()).toHaveTextContent('15–48 godz.')
+})
+
+it('takes a recognised feature out of the scope and puts it back', async () => {
+  const user = userEvent.setup()
+  const chip = screen.getByRole('button', { name: 'Eksport do pliku', hidden: true })
+  await user.click(chip)
+  expect(total()).toHaveTextContent('26–80 godz.')
+  await user.click(chip)
+  expect(total()).toHaveTextContent('29–92 godz.')
 })
