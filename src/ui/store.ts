@@ -12,7 +12,7 @@ function detectLang(): Lang {
 
 function initialScope(): Scope {
   const lang = detectLang()
-  return fromHash(location.hash) ?? { lang, brief: EXAMPLES[lang][0], answers: {}, off: [] }
+  return fromHash(location.hash) ?? { lang, brief: EXAMPLES[lang][0], answers: {}, off: [], added: [] }
 }
 
 type Store = Scope & {
@@ -22,6 +22,8 @@ type Store = Scope & {
   /** Choosing the same answer again clears it. */
   answer: (questionId: string, value: Answer) => void
   toggle: (featureId: string) => void
+  /** Picks a feature by hand, or takes it out of the scope again. */
+  pick: (featureId: string, inScope: boolean) => void
   open: (scope: Scope) => void
 }
 
@@ -36,13 +38,19 @@ export const useStore = create<Store>((set) => ({
     })
   },
   setBrief: (brief) => set({ brief }),
-  startFrom: (brief) => set({ brief, answers: {}, off: [] }),
+  startFrom: (brief) => set({ brief, answers: {}, off: [], added: [] }),
   answer: (id, value) =>
     set(({ answers }) => {
       const { [id]: previous, ...rest } = answers
       return { answers: previous === value ? rest : { ...rest, [id]: value } }
     }),
   toggle: (id) => set(({ off }) => ({ off: off.includes(id) ? off.filter((x) => x !== id) : [...off, id] })),
+  pick: (id, inScope) =>
+    set(({ off, added }) =>
+      inScope
+        ? { added: added.filter((x) => x !== id), off: [...off, id] }
+        : { added: [...added.filter((x) => x !== id), id], off: off.filter((x) => x !== id) },
+    ),
   open: (scope) => set(scope),
 }))
 
@@ -52,7 +60,10 @@ export function syncHash(): () => void {
   const stop = useStore.subscribe((s) => {
     clearTimeout(timer)
     // Browsers limit how often the address may change, so typing waits for a pause.
-    timer = setTimeout(() => history.replaceState(null, '', s.brief ? toHash(s) : location.pathname), 300)
+    timer = setTimeout(
+      () => history.replaceState(null, '', s.brief || s.added.length ? toHash(s) : location.pathname),
+      300,
+    )
   })
   const onHashChange = () => {
     const scope = fromHash(location.hash)
