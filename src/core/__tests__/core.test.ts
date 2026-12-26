@@ -53,6 +53,12 @@ describe('recognize', () => {
     expect(ids("we don't need login")).toEqual([])
   })
 
+  it('lets a hand-picked feature win over a negation', () => {
+    const r = recognize('sklep bez logowania', ['login'])
+    expect(r.ids).toContain('login')
+    expect(r.excluded).toEqual([])
+  })
+
   it('does not say a list was left out when filtering brought it back', () => {
     const r = recognize('bez panelu, ale z filtrowaniem')
     expect(r.ids).toContain('table')

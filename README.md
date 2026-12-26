@@ -2,7 +2,9 @@
 
 **Demo:** https://scope-check.jyn.com.pl/
 
-Opisujesz funkcję jednym zdaniem, a aplikacja rozbija ją na ekrany, przypadki brzegowe, pytania do API i widełki godzin. Każda odpowiedź na pytanie zmienia wynik.
+Opisujesz funkcję jednym zdaniem, a aplikacja rozbija ją na ekrany, przypadki brzegowe, pytania do API i widełki godzin. Każda odpowiedź na pytanie zmienia wynik. Funkcje można też wybrać z listy, bez pisania.
+
+Przycisk „Wyślij jako zapytanie” otwiera formularz na jyn.com.pl z wpisanym zakresem. Treść idzie w adresie po znaku `#`, więc nie trafia na serwer przed wysłaniem formularza.
 
 Działa w całości w przeglądarce: bez backendu, klucza API i wysyłania opisu na serwer. Interfejs jest po polsku i angielsku, w białym i czarnym motywie.
 
@@ -14,7 +16,7 @@ Wymaga Node 22 lub nowszego.
 npm install
 npm run dev     # serwer deweloperski
 npm test        # wszystkie testy
-npm run eval    # jakość rozpoznawania na 40 opisach
+npm run eval    # jakość rozpoznawania na 46 opisach
 npm run build   # sprawdzenie typów i build do dist/
 ```
 
@@ -31,8 +33,8 @@ Godziny pochodzą z katalogu w `src/core/catalog.ts`. **Są przykładowe i wymag
 
 | Język | Opisy trafione co do joty | Precyzja | Czułość |
 | ----- | ------------------------- | -------- | ------- |
-| PL    | 18 z 20                   | 1,00     | 0,91    |
-| EN    | 17 z 20                   | 1,00     | 0,87    |
+| PL    | 20 z 23                   | 1,00     | 0,91    |
+| EN    | 20 z 23                   | 1,00     | 0,89    |
 
 Wzorce były poprawiane na tych samych opisach, więc na nowych tekstach wynik będzie niższy. Nietrafione opisy zostały w zestawie celowo, np. „każdy szef widzi tylko swój dział” (role bez słowa „rola”). Takich zdań słowa kluczowe nie rozpoznają i to jest punkt odniesienia dla trybu AI.
 
@@ -43,7 +45,7 @@ Test w CI wymaga precyzji co najmniej 0,95 i czułości co najmniej 0,8. Błędn
 ```
 src/
 ├─ core/     czysty TypeScript: katalog, rozpoznawanie, wycena
-├─ share/    zakres ↔ link, eksport do Markdown
+├─ share/    zakres ↔ link, wiadomość do formularza, eksport do Markdown
 ├─ i18n/     pl.ts, en.ts
 ├─ ui/       React + Zustand
 └─ styles/   SCSS, oba motywy na zmiennych CSS
@@ -56,7 +58,7 @@ src/
 
 ### Jak dodać funkcję
 
-Dopisz wpis w `src/core/catalog.ts` i opis testowy w `src/core/__tests__/briefs.ts`. Wzorce działają na tekście małymi literami i bez polskich znaków.
+Dopisz wpis w `src/core/catalog.ts` (pole `group` decyduje, gdzie pokaże się na liście) i opis testowy w `src/core/__tests__/briefs.ts`. Wzorce działają na tekście małymi literami i bez polskich znaków.
 
 ## Publikacja
 

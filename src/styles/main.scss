@@ -170,11 +170,6 @@ main {
   grid-template-columns: minmax(0, 1fr);
   gap: 10px;
 
-  @media (min-width: 900px) {
-    position: sticky;
-    top: 16px;
-  }
-
   h1 {
     margin-bottom: 8px;
     font-size: 2rem;
@@ -196,6 +191,43 @@ main {
     resize: vertical;
     field-sizing: content;
     min-height: 92px;
+  }
+}
+
+.input {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 20px;
+}
+
+.picker {
+  summary {
+    min-height: 44px;
+    padding-block: 9px;
+    font-weight: 600;
+    cursor: pointer;
+  }
+
+  [role='group'] {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px;
+    margin-bottom: 14px;
+  }
+
+  p {
+    flex-basis: 100%;
+  }
+
+  button {
+    padding: 4px 12px;
+    font-size: 0.9375rem;
+  }
+
+  button[aria-pressed='true'] {
+    border-color: var(--text);
+    background: var(--text);
+    color: var(--bg);
   }
 }
 

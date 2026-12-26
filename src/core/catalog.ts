@@ -1,4 +1,7 @@
-import type { Feature } from './types'
+import type { Feature, Group } from './types'
+
+/** Order of the groups in the picker. */
+export const GROUPS = ['data', 'people', 'sales', 'contact', 'content'] as const satisfies Group[]
 
 /**
  * Hours are SAMPLE values, to be calibrated against finished projects.
@@ -7,6 +10,7 @@ import type { Feature } from './types'
 export const CATALOG: readonly Feature[] = [
   {
     id: 'table',
+    group: 'data',
     name: { pl: 'Lista danych', en: 'Data list' },
     pattern:
       /\b(?:list[aeyi]?\b|liste\b|tabel\w*|tables?\b(?! (book|reserv))|panel\w*|admin\w*|zarzadz\w*|manag(e|ing|ement)\b|katalog\w*|catalog\w*|produkt\w*|products?\b|sklep\w*|shops?\b|store\b|zamowien\w*|orders\b|histori\w*|history\b)/g,
@@ -30,6 +34,7 @@ export const CATALOG: readonly Feature[] = [
   },
   {
     id: 'filter',
+    group: 'data',
     name: { pl: 'Filtrowanie', en: 'Filtering' },
     pattern: /\b(?:(prze)?filtr\w*|filter\w*|sortow\w*|sort(ing|ed|able)?\b)/g,
     needs: 'table',
@@ -50,6 +55,7 @@ export const CATALOG: readonly Feature[] = [
   },
   {
     id: 'search',
+    group: 'data',
     name: { pl: 'Wyszukiwarka', en: 'Search' },
     pattern: /\b(?:wyszuk\w*|szuka(?!m\b)\w*|search\w*)/g,
     needs: 'table',
@@ -73,6 +79,7 @@ export const CATALOG: readonly Feature[] = [
   },
   {
     id: 'export',
+    group: 'data',
     name: { pl: 'Eksport do pliku', en: 'File export' },
     pattern: /\b(?:(wy)?eksport\w*|export\w*|csv\b|xlsx?\b|excel\w*)/g,
     needs: 'table',
@@ -93,6 +100,7 @@ export const CATALOG: readonly Feature[] = [
   },
   {
     id: 'roles',
+    group: 'people',
     name: { pl: 'Role i uprawnienia', en: 'Roles and permissions' },
     pattern: /\b(?:rol(a|e|i|y|ami|ach)?\b|roles\b|uprawni\w*|permissions?\b)/g,
     hours: { min: 10, max: 18 },
@@ -126,6 +134,7 @@ export const CATALOG: readonly Feature[] = [
   },
   {
     id: 'login',
+    group: 'people',
     name: { pl: 'Logowanie', en: 'Sign-in' },
     pattern:
       /\b(?:(za)?logow\w*|log(ging)?[ -]?in\b|sso\b|sign[ -]?(in|up)\b|rejestracj\w*|zarejestr\w*|register(ing)?\b|(o)?auth(entication|orization)?\b|kont(o|a) (klienta|uzytkownika)|user accounts?\b)/g,
@@ -144,6 +153,7 @@ export const CATALOG: readonly Feature[] = [
   },
   {
     id: 'form',
+    group: 'contact',
     name: { pl: 'Formularz', en: 'Form' },
     pattern: /\b(?:formularz\w*|forms?\b|ankiet\w*|surveys?\b)/g,
     hours: { min: 4, max: 9 },
@@ -166,6 +176,7 @@ export const CATALOG: readonly Feature[] = [
   },
   {
     id: 'upload',
+    group: 'data',
     name: { pl: 'Wgrywanie plików', en: 'File upload' },
     pattern: /\b(?:upload\w*|wgr[ay]\w*|zalacz(nik|a)\w*|attach\w*|(doda\w*|przesyl\w*) (zdjec|plik)\w*)/g,
     hours: { min: 5, max: 10 },
@@ -185,6 +196,7 @@ export const CATALOG: readonly Feature[] = [
   },
   {
     id: 'payments',
+    group: 'sales',
     name: { pl: 'Płatności', en: 'Payments' },
     pattern: /\b(?:platno\w*|oplac\w*|payments?\b|pay\b|checkout\b|blik\w*|stripe\b|przelewy24\b|koszyk\w*|carts?\b)/g,
     hours: { min: 14, max: 26 },
@@ -208,6 +220,7 @@ export const CATALOG: readonly Feature[] = [
   },
   {
     id: 'charts',
+    group: 'data',
     name: { pl: 'Wykresy i raporty', en: 'Charts and reports' },
     pattern: /\b(?:wykres\w*|charts?\b|dashboard\w*|statysty\w*|statistics\b|rapor[tc]\w*|reports?\b|reporting\b)/g,
     hours: { min: 8, max: 16 },
@@ -230,6 +243,7 @@ export const CATALOG: readonly Feature[] = [
   },
   {
     id: 'booking',
+    group: 'sales',
     name: { pl: 'Rezerwacje', en: 'Booking' },
     pattern:
       /\b(?:(za)?rezerw\w*|reserv\w*|bookings?\b|book (an?|appointments?|visits?|slots?)\b|umawia\w*|kalendarz\w*|calendars?\b|wizyt(?!ow)\w*|appointments?\b)/g,
@@ -253,6 +267,7 @@ export const CATALOG: readonly Feature[] = [
   },
   {
     id: 'notifications',
+    group: 'contact',
     name: { pl: 'Powiadomienia', en: 'Notifications' },
     pattern: /\b(?:powiad\w*|przypom\w*|notif\w*|remind\w*|sms\w*)/g,
     hours: { min: 3, max: 8 },
@@ -269,6 +284,7 @@ export const CATALOG: readonly Feature[] = [
   },
   {
     id: 'live',
+    group: 'contact',
     name: { pl: 'Dane na żywo', en: 'Live updates' },
     pattern:
       /\b(?:chat(?!bot)\w*|czat(?!bot)\w*|na zywo\b|czas\w* rzeczywist\w*|live (chat|updates?|data|view|tracking)\b|real[ -]?time\b|websocket\w*)/g,
@@ -284,6 +300,144 @@ export const CATALOG: readonly Feature[] = [
         text: { pl: 'Czy serwer obsługuje WebSocket?', en: 'Does the server support WebSocket?' },
         addsWhen: 'no',
         hours: 10,
+      },
+    ],
+  },
+  {
+    id: 'landing',
+    name: { pl: 'Strona firmowa', en: 'Business website' },
+    group: 'content',
+    pattern: /\b(?:landing\w*|wizytow\w*|one[ -]?page\b|stron\w* firmow\w*|(company|business) (web ?)?(site|page)\b)/g,
+    hours: { min: 26, max: 40 },
+    screens: [
+      { pl: 'Strona główna z sekcjami', en: 'Home page with sections' },
+      { pl: 'Kontakt i polityka prywatności', en: 'Contact and privacy policy' },
+    ],
+    edgeCases: [
+      { pl: 'Udostępniony link bez zdjęcia i opisu', en: 'A shared link without an image or description' },
+      { pl: 'Wolne ładowanie przez duże zdjęcia', en: 'Slow loading caused by large images' },
+    ],
+    questions: [
+      {
+        id: 'landing.design',
+        text: { pl: 'Czy projekt graficzny jest gotowy?', en: 'Is the visual design ready?' },
+        addsWhen: 'no',
+        hours: 12,
+      },
+    ],
+  },
+  {
+    id: 'cms',
+    name: { pl: 'Blog i aktualności', en: 'Blog and news' },
+    group: 'content',
+    pattern: /\b(?:blog\w*|cms\b|aktualnosc\w*|artykul\w*|articles?\b|news\b)/g,
+    hours: { min: 8, max: 14 },
+    screens: [
+      { pl: 'Lista wpisów', en: 'Post list' },
+      { pl: 'Strona wpisu', en: 'Post page' },
+    ],
+    edgeCases: [
+      { pl: 'Wpis bez zdjęcia', en: 'A post without an image' },
+      { pl: 'Stary adres wpisu po zmianie tytułu', en: 'The old address after a title change' },
+    ],
+    questions: [
+      {
+        id: 'cms.editor',
+        text: { pl: 'Czy wpisy mają być edytowane w panelu?', en: 'Should posts be edited in an admin panel?' },
+        addsWhen: 'yes',
+        hours: 12,
+      },
+    ],
+  },
+  {
+    id: 'languages',
+    name: { pl: 'Wersje językowe', en: 'Language versions' },
+    group: 'content',
+    pattern: /\b(?:wielojezyczn\w*|jezyk\w*|tlumaczen\w*|multi-?(lingual|language)\b|languages?\b|translations?\b)/g,
+    hours: { min: 4, max: 10 },
+    screens: [{ pl: 'Przełącznik języka', en: 'Language switcher' }],
+    edgeCases: [
+      { pl: 'Dłuższe tłumaczenie nie mieści się w przycisku', en: 'A longer translation does not fit its button' },
+      { pl: 'Brak tłumaczenia pojedynczego tekstu', en: 'A single missing translation' },
+    ],
+    questions: [
+      {
+        id: 'languages.texts',
+        text: { pl: 'Czy tłumaczenia są gotowe?', en: 'Are the translations ready?' },
+        addsWhen: 'no',
+        hours: 6,
+      },
+    ],
+  },
+  {
+    id: 'map',
+    name: { pl: 'Mapa', en: 'Map' },
+    group: 'data',
+    pattern: /\b(?:map(a|e|y|ie|ach|s)?\b)/g,
+    hours: { min: 6, max: 12 },
+    screens: [
+      { pl: 'Mapa z punktami', en: 'Map with markers' },
+      { pl: 'Szczegóły punktu', en: 'Marker details' },
+    ],
+    edgeCases: [
+      { pl: 'Brak zgody na lokalizację', en: 'Location permission denied' },
+      { pl: 'Punkty nachodzą na siebie', en: 'Overlapping markers' },
+    ],
+    questions: [
+      {
+        id: 'map.size',
+        text: { pl: 'Czy punktów może być ponad 500?', en: 'Can there be more than 500 markers?' },
+        addsWhen: 'yes',
+        hours: 6,
+      },
+    ],
+  },
+  {
+    id: 'profile',
+    name: { pl: 'Profil użytkownika', en: 'User profile' },
+    group: 'people',
+    pattern: /\b(?:profil\w*|profiles?\b|ustawien\w* konta|account settings\b)/g,
+    hours: { min: 5, max: 10 },
+    screens: [
+      { pl: 'Podgląd i edycja profilu', en: 'View and edit profile' },
+      { pl: 'Zmiana hasła', en: 'Change password' },
+    ],
+    edgeCases: [
+      { pl: 'Nowy e-mail nie został potwierdzony', en: 'The new email is not confirmed' },
+      { pl: 'Wyjście bez zapisania zmian', en: 'Leaving with unsaved changes' },
+    ],
+    questions: [
+      {
+        id: 'profile.delete',
+        text: {
+          pl: 'Czy użytkownik ma sam usuwać konto i pobierać swoje dane?',
+          en: 'Should users delete their account and download their data themselves?',
+        },
+        addsWhen: 'yes',
+        hours: 8,
+      },
+    ],
+  },
+  {
+    id: 'ai',
+    name: { pl: 'Funkcje AI', en: 'AI features' },
+    group: 'contact',
+    pattern: /\b(?:chatbot\w*|czatbot\w*|ai\b|sztuczn\w* inteligenc\w*|asystent\w*|assistants?\b|gpt\b|llm\b)/g,
+    hours: { min: 12, max: 24 },
+    screens: [
+      { pl: 'Okno rozmowy lub pole polecenia', en: 'Chat window or prompt field' },
+      { pl: 'Odpowiedź pojawiająca się na bieżąco', en: 'Response shown as it arrives' },
+    ],
+    edgeCases: [
+      { pl: 'Model odpowiada błędnie lub nie na temat', en: 'The model answers wrongly or off topic' },
+      { pl: 'Limit zapytań lub przerwa u dostawcy', en: 'Rate limit or provider outage' },
+    ],
+    questions: [
+      {
+        id: 'ai.provider',
+        text: { pl: 'Czy dostawca modelu jest już wybrany?', en: 'Is the model provider already chosen?' },
+        addsWhen: 'no',
+        hours: 6,
       },
     ],
   },

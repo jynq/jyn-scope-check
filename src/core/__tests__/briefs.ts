@@ -13,7 +13,7 @@ export const PL: Brief[] = [
   { text: 'Lista zamówień z wyszukiwarką i sortowaniem po dacie', expect: ['table', 'search', 'filter'] },
   { text: 'formularz zgłoszeniowy z załącznikami', expect: ['form', 'upload'] },
   { text: 'dashboard z wykresami sprzedaży, eksport do Excela', expect: ['charts', 'export'] },
-  { text: 'szukam kogoś do zrobienia wizytówki', expect: [] },
+  { text: 'szukam kogoś do zrobienia wizytówki', expect: ['landing'] },
   { text: 'bez logowania i płatności, sam katalog produktów', expect: ['table'] },
   { text: 'czat z klientem na żywo', expect: ['live'] },
   { text: 'LOGOWANIE PRZEZ SSO I ZARZADZANIE UPRAWNIENIAMI', expect: ['login', 'roles', 'table'] },
@@ -21,11 +21,14 @@ export const PL: Brief[] = [
   { text: 'klient dodaje zdjęcia usterki i dostaje powiadomienie o naprawie', expect: ['upload', 'notifications'] },
   { text: 'kalendarz zajęć z zapisami i płatnością BLIK', expect: ['booking', 'payments'] },
   { text: 'nie potrzebujemy koszyka, tylko historia zakupów', expect: ['table'] },
-  { text: 'śledzenie kurierów na mapie w czasie rzeczywistym', expect: ['live'] },
+  { text: 'śledzenie kurierów na mapie w czasie rzeczywistym', expect: ['map', 'live'] },
   { text: 'spis pracowników, każdy szef widzi tylko swój dział', expect: ['table', 'roles'] },
   { text: 'możliwość pobrania faktur do arkusza', expect: ['export'] },
   { text: 'umawianie spotkań online', expect: ['booking'] },
   { text: 'nie tylko lista, ale też wyszukiwarka', expect: ['table', 'search'] },
+  { text: 'strona firmowa z blogiem w dwóch językach', expect: ['landing', 'cms', 'languages'] },
+  { text: 'chatbot AI, który odpowiada na pytania o produkty', expect: ['ai', 'table'] },
+  { text: 'użytkownik edytuje swój profil i avatar', expect: ['profile', 'upload'] },
 ]
 
 export const EN: Brief[] = [
@@ -49,4 +52,7 @@ export const EN: Brief[] = [
   { text: 'managers see everything, staff see only their own records', expect: ['roles', 'table'] },
   { text: 'live updates on order status', expect: ['live'] },
   { text: 'drag and drop photos into a gallery', expect: ['upload'] },
+  { text: 'company website with a blog and translations', expect: ['landing', 'cms', 'languages'] },
+  { text: 'store locator on a map', expect: ['map', 'table'] },
+  { text: 'AI assistant that drafts replies', expect: ['ai'] },
 ]
