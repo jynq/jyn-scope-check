@@ -1,5 +1,7 @@
 # ScopeCheck
 
+**Demo:** https://scope-check.jyn.com.pl/
+
 Opisujesz funkcję jednym zdaniem, a aplikacja rozbija ją na ekrany, przypadki brzegowe, pytania do API i widełki godzin. Każda odpowiedź na pytanie zmienia wynik.
 
 Działa w całości w przeglądarce: bez backendu, klucza API i wysyłania opisu na serwer. Interfejs jest po polsku i angielsku, w białym i czarnym motywie.
@@ -58,7 +60,7 @@ Dopisz wpis w `src/core/catalog.ts` i opis testowy w `src/core/__tests__/briefs.
 
 ## Publikacja
 
-`.github/workflows/ci.yml` uruchamia lint, testy i build. Hosting na Cloudflare Pages: polecenie `npm run build`, katalog `dist`.
+`.github/workflows/ci.yml` uruchamia lint, testy i build, a po pushu na `main` publikuje stronę na GitHub Pages. W ustawieniach repo: Pages → Source: GitHub Actions.
 
 ## Dalej
 
