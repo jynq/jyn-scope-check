@@ -6,6 +6,7 @@ import { Actions } from './Actions'
 import { Brief } from './Brief'
 import { Header } from './Header'
 import { LineItem } from './LineItem'
+import { Picker } from './Picker'
 import { Recognized } from './Recognized'
 import { syncHash, useStore } from './store'
 import { useT } from './useT'
@@ -15,7 +16,8 @@ export function App() {
   const brief = useStore((s) => s.brief)
   const answers = useStore((s) => s.answers)
   const off = useStore((s) => s.off)
-  const recognition = useMemo(() => recognize(brief), [brief])
+  const added = useStore((s) => s.added)
+  const recognition = useMemo(() => recognize(brief, added), [brief, added])
   const included = recognition.ids.filter((id) => !off.includes(id))
   const total = estimate(included, answers)
 
@@ -28,13 +30,16 @@ export function App() {
     <div className="app">
       <Header />
       <main>
-        <Brief />
+        <div className="input">
+          <Brief />
+          <Picker inScope={included} />
+        </div>
         <div className="scope">
           {recognition.ids.length === 0 ? (
             <p className="empty">{t('empty')}</p>
           ) : (
             <>
-              <Recognized brief={brief} recognition={recognition} />
+              {brief.trim() && <Recognized brief={brief} recognition={recognition} />}
               <ul className="items">
                 {recognition.ids.map((id) => (
                   <LineItem key={id} id={id} addedFor={recognition.addedFor[id]} />
