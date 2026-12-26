@@ -1,0 +1,36 @@
+import type { MessageKey } from './pl'
+
+export const en: Record<MessageKey, string> = {
+  title: 'Describe a feature and see its scope',
+  brief: 'Feature description',
+  placeholder: 'E.g. role panel with CSV export and filtering',
+  examples: 'Examples',
+  screens: 'Screens',
+  edgeCases: 'Edge cases',
+  questions: 'API and scope questions',
+  yes: 'Yes',
+  no: 'No',
+  hours: '{min}–{max} h',
+  price: 'from PLN {price}',
+  priceNet: 'from PLN {price} net',
+  questionHours: 'up to {hours} h of difference',
+  addedFor: 'Added because it is needed by: {names}',
+  excluded: 'Left out, as you asked: {names}',
+  unknown: 'Not recognised: {words}. If it matters, describe it differently or add it to your message.',
+  include: 'Include: {name}',
+  total: 'Total',
+  empty:
+    'There is no specific feature here yet. Say what someone should do on the page: sign in, filter a list, pay, book a slot.',
+  disclaimer:
+    'This is a guide, not an offer. The amount is the lowest number of hours at PLN {rate} net and covers a feature added to an existing app. A new app starts from PLN 8,000 net.',
+  copy: 'Copy scope',
+  copyLink: 'Copy link',
+  contact: 'Copy and open the contact form',
+  contactHint: 'The scope goes to your clipboard. Paste it into the message field.',
+  copied: 'Copied',
+  copyFailed: 'The browser blocked copying',
+  toLight: 'Use the white theme',
+  toDark: 'Use the black theme',
+  toOtherLang: 'PL: przełącz na polski',
+  home: 'JYN, home page',
+}

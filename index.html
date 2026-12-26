@@ -1,0 +1,28 @@
+<!doctype html>
+<html lang="pl">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta
+      name="description"
+      content="Opisz funkcję, a dostaniesz ekrany, przypadki brzegowe, pytania do API i widełki godzin. / Describe a feature and get screens, edge cases, API questions and an hours range."
+    />
+    <title>ScopeCheck</title>
+    <link rel="icon" type="image/svg+xml" href="./favicon.svg" />
+    <script>
+      // Set the theme before React loads, so a dark-mode visitor never sees a white flash.
+      ;(function () {
+        var saved = null
+        try {
+          saved = localStorage.getItem('jyn-scopecheck.theme')
+        } catch (e) {}
+        var dark = saved ? saved === 'dark' : matchMedia('(prefers-color-scheme: dark)').matches
+        document.documentElement.dataset.theme = dark ? 'dark' : 'light'
+      })()
+    </script>
+  </head>
+  <body>
+    <div id="root"></div>
+    <script type="module" src="/src/main.tsx"></script>
+  </body>
+</html>

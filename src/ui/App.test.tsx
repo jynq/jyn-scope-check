@@ -1,0 +1,54 @@
+import { render, screen, within } from '@testing-library/react'
+import userEvent from '@testing-library/user-event'
+import { beforeEach, expect, it, vi } from 'vitest'
+import { App } from './App'
+import { useStore } from './store'
+
+beforeEach(() => {
+  vi.stubGlobal('matchMedia', () => ({ matches: false, addEventListener() {}, removeEventListener() {} }))
+  localStorage.clear()
+  document.documentElement.dataset.theme = 'light'
+  useStore.setState({ lang: 'pl', brief: 'panel ról z eksportem CSV i filtrowaniem', answers: {}, off: [] })
+  render(<App />)
+})
+
+const total = () => screen.getByRole('heading', { name: /Razem|Total/ }).parentElement!
+
+it('recounts the total after an answer and after switching an item off', async () => {
+  const user = userEvent.setup()
+  expect(total()).toHaveTextContent('29–92 godz.')
+
+  const question = screen.getByRole('group', { name: 'Czy klient może tworzyć własne role?', hidden: true })
+  await user.click(within(question).getByText('Nie'))
+  expect(total()).toHaveTextContent('29–82 godz.')
+
+  await user.click(screen.getByRole('checkbox', { name: 'Uwzględnij: Eksport do pliku' }))
+  expect(total()).toHaveTextContent('26–70 godz.')
+})
+
+it('keeps answers when the language changes', async () => {
+  useStore.setState({ answers: { 'roles.custom': 'no' } })
+  await userEvent.click(screen.getByRole('button', { name: 'EN: switch to English' }))
+  expect(total()).toHaveTextContent('29–82 h')
+  expect(screen.getByRole('textbox')).toHaveValue('role panel with CSV export and filtering')
+  expect(document.documentElement.lang).toBe('en')
+})
+
+it('never translates the words of the visitor', async () => {
+  useStore.setState({ brief: 'mój własny formularz' })
+  await userEvent.click(screen.getByRole('button', { name: 'EN: switch to English' }))
+  expect(screen.getByRole('textbox')).toHaveValue('mój własny formularz')
+})
+
+it('switches and remembers the theme', async () => {
+  await userEvent.click(screen.getByRole('button', { name: 'Włącz czarny motyw' }))
+  expect(document.documentElement.dataset.theme).toBe('dark')
+  expect(localStorage.getItem('jyn-scopecheck.theme')).toBe('dark')
+})
+
+it('asks for more when the brief is vague', async () => {
+  await userEvent.clear(screen.getByRole('textbox'))
+  await userEvent.type(screen.getByRole('textbox'), 'chcę nowoczesną stronę')
+  expect(screen.getByText(/Nie widzę tu jeszcze konkretnej funkcji/)).toBeInTheDocument()
+  expect(screen.queryByText('Razem')).not.toBeInTheDocument()
+})

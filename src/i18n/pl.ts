@@ -1,0 +1,36 @@
+export const pl = {
+  title: 'Opisz funkcję, a zobaczysz jej zakres',
+  brief: 'Opis funkcji',
+  placeholder: 'Np. panel ról z eksportem CSV i filtrowaniem',
+  examples: 'Przykłady',
+  screens: 'Ekrany',
+  edgeCases: 'Przypadki brzegowe',
+  questions: 'Pytania do API i zakresu',
+  yes: 'Tak',
+  no: 'Nie',
+  hours: '{min}–{max} godz.',
+  price: 'od {price} zł',
+  priceNet: 'od {price} zł netto',
+  questionHours: 'do {hours} godz. różnicy',
+  addedFor: 'Dodane, bo wymaga tego: {names}',
+  excluded: 'Pominięte zgodnie z opisem: {names}',
+  unknown: 'Nie rozpoznaję: {words}. Jeśli to ważne, opisz to inaczej albo dopisz w wiadomości.',
+  include: 'Uwzględnij: {name}',
+  total: 'Razem',
+  empty:
+    'Nie widzę tu jeszcze konkretnej funkcji. Napisz, co ktoś ma na tej stronie zrobić: zalogować się, przefiltrować listę, zapłacić, zarezerwować termin.',
+  disclaimer:
+    'To orientacja, nie oferta. Kwota to dolna granica godzin razy {rate} zł netto i dotyczy funkcji dodawanej do istniejącej aplikacji. Nowa aplikacja kosztuje od 8000 zł netto.',
+  copy: 'Kopiuj zakres',
+  copyLink: 'Kopiuj link',
+  contact: 'Skopiuj i otwórz formularz',
+  contactHint: 'Zakres trafi do schowka. Wklej go w polu „Wiadomość”.',
+  copied: 'Skopiowano',
+  copyFailed: 'Przeglądarka zablokowała kopiowanie',
+  toLight: 'Włącz biały motyw',
+  toDark: 'Włącz czarny motyw',
+  toOtherLang: 'EN: switch to English',
+  home: 'JYN, strona główna',
+}
+
+export type MessageKey = keyof typeof pl
