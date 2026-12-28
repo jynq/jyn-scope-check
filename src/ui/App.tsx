@@ -1,5 +1,6 @@
 import { useEffect, useRef, useState } from 'react'
 import { isPickable } from '../core/project'
+import { embed, startEmbed } from '../embed'
 import { Dock } from './Dock'
 import { Header } from './Header'
 import { FeaturesStep } from './steps/FeaturesStep'
@@ -21,6 +22,7 @@ export function App() {
   const current = ready ? step : Math.min(step, 1)
 
   useEffect(syncHash, [])
+  useEffect(startEmbed, [])
   useEffect(() => {
     document.documentElement.lang = lang
   }, [lang])
@@ -34,7 +36,7 @@ export function App() {
   const { title, key } = STEPS[current]
   return (
     <div className="app">
-      <Header />
+      {!embed && <Header />}
       <main>
         <Steps current={current} ready={ready} onSelect={go} />
         <section className="panel">
