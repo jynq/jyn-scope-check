@@ -25,7 +25,11 @@ export function toMessage(scope: Scope, { kind, backend, lines, total }: Quote, 
     .join('\n\n')
 }
 
+export const toEnquiry = (scope: Scope, quote: Quote, appUrl: string) => ({
+  message: toMessage(scope, quote, appUrl),
+  topic: quote.kind === 'website' ? 'website' : 'app',
+})
+
 export function contactUrl(scope: Scope, quote: Quote, appUrl: string): string {
-  const topic = quote.kind === 'website' ? 'website' : 'app'
-  return `${FORM[scope.lang]}#${new URLSearchParams({ message: toMessage(scope, quote, appUrl), topic })}`
+  return `${FORM[scope.lang]}#${new URLSearchParams(toEnquiry(scope, quote, appUrl))}`
 }
