@@ -10,7 +10,12 @@ describe('catalog', () => {
   it('has unique ids and every text in both languages', () => {
     const all = CATALOG.flatMap((f) => [f.id, ...f.questions.map((q) => q.id)])
     expect(new Set(all).size).toBe(all.length)
-    const texts = CATALOG.flatMap((f) => [f.name, ...f.screens, ...f.edgeCases, ...f.questions.map((q) => q.text)])
+    const texts = CATALOG.flatMap((f) => [
+      f.name,
+      ...f.screens,
+      ...f.edgeCases,
+      ...f.questions.flatMap((q) => [q.text, q.hint]),
+    ])
     for (const text of texts) {
       expect(text.pl.trim()).not.toBe('')
       expect(text.en.trim()).not.toBe('')

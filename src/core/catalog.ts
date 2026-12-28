@@ -24,7 +24,11 @@ export const CATALOG: readonly Feature[] = [
     questions: [
       {
         id: 'table.size',
-        text: { pl: 'Czy rekordów może być ponad 1000?', en: 'Can there be more than 1,000 records?' },
+        text: { pl: 'Czy na liście może być ponad 1000 pozycji?', en: 'Can the list hold more than 1,000 items?' },
+        hint: {
+          pl: 'Np. produktów, klientów albo zamówień. Długą listę trzeba wczytywać porcjami, żeby strona nie zwalniała.',
+          en: 'For example products, customers or orders. A long list has to load in portions, so the page stays fast.',
+        },
         addsWhen: 'yes',
         hours: 12,
       },
@@ -46,7 +50,11 @@ export const CATALOG: readonly Feature[] = [
     questions: [
       {
         id: 'filter.server',
-        text: { pl: 'Czy filtrowanie robi serwer?', en: 'Does the server do the filtering?' },
+        text: { pl: 'Czy listę filtruje serwer?', en: 'Does the server filter the list?' },
+        hint: {
+          pl: 'Jeśli serwer odsyła tylko pasujące pozycje, pracy jest mniej. Jeśli odsyła wszystko, filtrowanie trzeba zrobić w przeglądarce. Nie wiesz? Pomiń to pytanie.',
+          en: 'If the server sends back only matching items, there is less work. If it sends everything, filtering has to happen in the browser. Not sure? Skip this one.',
+        },
         addsWhen: 'no',
         hours: 8,
       },
@@ -69,8 +77,12 @@ export const CATALOG: readonly Feature[] = [
       {
         id: 'search.semantic',
         text: {
-          pl: 'Czy ma rozumieć opisy, a nie tylko nazwy?',
-          en: 'Should it understand descriptions, not just names?',
+          pl: 'Czy wyszukiwarka ma rozumieć opisy, a nie tylko nazwy?',
+          en: 'Should the search understand descriptions, not just names?',
+        },
+        hint: {
+          pl: 'Zwykła wyszukiwarka znajdzie „kurtka zimowa” tylko wtedy, gdy produkt tak się nazywa. Rozumiejąca opisy znajdzie ją też po wpisaniu „coś ciepłego na mróz”.',
+          en: 'A regular search finds “winter jacket” only if the product is called that. One that understands descriptions also finds it for “something warm for freezing weather”.',
         },
         addsWhen: 'yes',
         hours: 32,
@@ -93,7 +105,14 @@ export const CATALOG: readonly Feature[] = [
     questions: [
       {
         id: 'export.size',
-        text: { pl: 'Czy eksport obejmie więcej niż 10 tys. wierszy?', en: 'Will exports exceed 10,000 rows?' },
+        text: {
+          pl: 'Czy eksportowany plik może mieć ponad 10 tys. wierszy?',
+          en: 'Can the exported file have more than 10,000 rows?',
+        },
+        hint: {
+          pl: 'Mały plik powstaje od razu po kliknięciu. Duży trzeba przygotować w tle i pokazać postęp albo wysłać link, gdy będzie gotowy.',
+          en: 'A small file is ready right after the click. A large one has to be prepared in the background, with progress shown or a link sent when it is done.',
+        },
         addsWhen: 'yes',
         hours: 12,
       },
@@ -119,15 +138,26 @@ export const CATALOG: readonly Feature[] = [
     questions: [
       {
         id: 'roles.custom',
-        text: { pl: 'Czy klient może tworzyć własne role?', en: 'Can customers create their own roles?' },
+        text: {
+          pl: 'Czy Twoi klienci mają sami tworzyć nowe role?',
+          en: 'Should your customers create new roles themselves?',
+        },
+        hint: {
+          pl: '„Nie” oznacza stały zestaw, np. administrator, pracownik, gość. „Tak” oznacza ekran, na którym można dodać rolę „Magazynier” i zaznaczyć, co jej wolno.',
+          en: '“No” means a fixed set, such as admin, employee and guest. “Yes” means a screen where someone can add a “Warehouse” role and tick what it may do.',
+        },
         addsWhen: 'yes',
         hours: 24,
       },
       {
         id: 'roles.api',
         text: {
-          pl: 'Czy API zwraca uprawnienia zalogowanej osoby?',
-          en: 'Does the API return the current user’s permissions?',
+          pl: 'Czy serwer podaje, co wolno zalogowanej osobie?',
+          en: 'Does the server say what the signed-in person may do?',
+        },
+        hint: {
+          pl: 'Aplikacja musi wiedzieć, które przyciski ukryć. Najprościej, gdy serwer od razu odsyła listę uprawnień. Nie wiesz? Pomiń to pytanie.',
+          en: 'The app needs to know which buttons to hide. It is simplest when the server sends a list of permissions. Not sure? Skip this one.',
         },
         addsWhen: 'no',
         hours: 8,
@@ -151,7 +181,19 @@ export const CATALOG: readonly Feature[] = [
       { pl: 'Powrót na stronę sprzed logowania', en: 'Return to the page before sign-in' },
     ],
     questions: [
-      { id: 'login.sso', text: { pl: 'Czy potrzebne jest SSO?', en: 'Is SSO needed?' }, addsWhen: 'yes', hours: 24 },
+      {
+        id: 'login.sso',
+        text: {
+          pl: 'Czy pracownicy mają logować się kontem firmowym (SSO)?',
+          en: 'Should employees sign in with a company account (SSO)?',
+        },
+        hint: {
+          pl: 'SSO to jedno logowanie do wielu systemów, np. przez Microsoft 365 albo Google Workspace. Bez niego każdy ma osobne hasło do tej aplikacji.',
+          en: 'SSO is one sign-in for many systems, for example through Microsoft 365 or Google Workspace. Without it, everyone has a separate password for this app.',
+        },
+        addsWhen: 'yes',
+        hours: 24,
+      },
     ],
   },
   {
@@ -172,7 +214,14 @@ export const CATALOG: readonly Feature[] = [
     questions: [
       {
         id: 'form.steps',
-        text: { pl: 'Czy formularz ma kilka kroków?', en: 'Does the form have several steps?' },
+        text: {
+          pl: 'Czy formularz ma być podzielony na kilka kroków?',
+          en: 'Should the form be split into several steps?',
+        },
+        hint: {
+          pl: 'Tak jak zakupy w sklepie: najpierw dane, potem dostawa, na końcu podsumowanie. Przy kilku polach zwykle wystarczy jeden ekran.',
+          en: 'Like a shop checkout: details first, then delivery, then a summary. With only a few fields, one screen is usually enough.',
+        },
         addsWhen: 'yes',
         hours: 14,
       },
@@ -193,7 +242,11 @@ export const CATALOG: readonly Feature[] = [
     questions: [
       {
         id: 'upload.crop',
-        text: { pl: 'Czy zdjęcia trzeba kadrować?', en: 'Do photos need cropping?' },
+        text: { pl: 'Czy użytkownik ma kadrować wgrywane zdjęcia?', en: 'Should people crop the photos they upload?' },
+        hint: {
+          pl: 'Np. wybrać fragment zdjęcia na okrągły awatar. Bez kadrowania zdjęcie zostanie przycięte automatycznie.',
+          en: 'For example to pick the part of a photo used as a round avatar. Without cropping, photos are trimmed automatically.',
+        },
         addsWhen: 'yes',
         hours: 10,
       },
@@ -218,7 +271,11 @@ export const CATALOG: readonly Feature[] = [
     questions: [
       {
         id: 'payments.provider',
-        text: { pl: 'Czy dostawca płatności jest już wybrany?', en: 'Is the payment provider already chosen?' },
+        text: { pl: 'Czy operator płatności jest już wybrany?', en: 'Is the payment provider already chosen?' },
+        hint: {
+          pl: 'Np. Przelewy24, PayU, Tpay albo Stripe. Jeśli nie, pomogę porównać prowizje, BLIK i sposób podłączenia.',
+          en: 'For example Przelewy24, PayU, Tpay or Stripe. If not, I will help compare fees, BLIK support and how each one connects.',
+        },
         addsWhen: 'no',
         hours: 10,
       },
@@ -242,7 +299,14 @@ export const CATALOG: readonly Feature[] = [
     questions: [
       {
         id: 'charts.aggregated',
-        text: { pl: 'Czy API zwraca dane już policzone?', en: 'Does the API return aggregated data?' },
+        text: {
+          pl: 'Czy serwer podaje gotowe sumy do wykresów?',
+          en: 'Does the server provide ready totals for the charts?',
+        },
+        hint: {
+          pl: 'Np. „sprzedaż w maju: 12 000 zł”. Jeśli odsyła tylko pojedyncze zamówienia, trzeba je najpierw zliczyć. Nie wiesz? Pomiń to pytanie.',
+          en: 'For example “sales in May: 12,000”. If it only sends single orders, they have to be added up first. Not sure? Skip this one.',
+        },
         addsWhen: 'no',
         hours: 14,
       },
@@ -267,7 +331,14 @@ export const CATALOG: readonly Feature[] = [
     questions: [
       {
         id: 'booking.sync',
-        text: { pl: 'Czy trzeba łączyć się z Google Calendar?', en: 'Is Google Calendar sync needed?' },
+        text: {
+          pl: 'Czy rezerwacje mają trafiać do Kalendarza Google?',
+          en: 'Should bookings appear in Google Calendar?',
+        },
+        hint: {
+          pl: 'Nowa wizyta pojawi się w Twoim kalendarzu, a zajęty termin w kalendarzu zablokuje rezerwację na stronie.',
+          en: 'A new appointment shows up in your calendar, and a busy slot in the calendar blocks booking on the site.',
+        },
         addsWhen: 'yes',
         hours: 24,
       },
@@ -285,7 +356,14 @@ export const CATALOG: readonly Feature[] = [
     questions: [
       {
         id: 'notifications.backend',
-        text: { pl: 'Czy wysyłkę obsługuje backend?', en: 'Does the backend send them?' },
+        text: {
+          pl: 'Czy masz już system, który wysyła powiadomienia?',
+          en: 'Do you already have a system that sends notifications?',
+        },
+        hint: {
+          pl: 'Np. serwer albo usługa wysyłająca e-maile i SMS-y. Jeśli nie, trzeba ją wybrać i podłączyć.',
+          en: 'For example a server or a service that sends emails and texts. If not, one has to be chosen and connected.',
+        },
         addsWhen: 'no',
         hours: 10,
       },
@@ -307,7 +385,14 @@ export const CATALOG: readonly Feature[] = [
     questions: [
       {
         id: 'live.socket',
-        text: { pl: 'Czy serwer obsługuje WebSocket?', en: 'Does the server support WebSocket?' },
+        text: {
+          pl: 'Czy serwer potrafi sam wysyłać nowe dane do aplikacji?',
+          en: 'Can the server push new data to the app?',
+        },
+        hint: {
+          pl: 'To technika o nazwie WebSocket: nowa wiadomość pojawia się od razu, bez odświeżania strony. Bez niej aplikacja musi co chwilę pytać serwer. Nie wiesz? Pomiń to pytanie.',
+          en: 'This technique is called WebSocket: a new message appears at once, without refreshing the page. Without it, the app has to keep asking the server. Not sure? Skip this one.',
+        },
         addsWhen: 'no',
         hours: 16,
       },
@@ -330,13 +415,24 @@ export const CATALOG: readonly Feature[] = [
     questions: [
       {
         id: 'landing.pages',
-        text: { pl: 'Czy strona ma mieć więcej niż 3 podstrony?', en: 'Will the site have more than 3 pages?' },
+        text: {
+          pl: 'Czy strona firmowa ma mieć więcej niż 3 podstrony?',
+          en: 'Will the business website have more than 3 pages?',
+        },
+        hint: {
+          pl: 'Podstrony to np. Oferta, O nas, Realizacje i Kontakt. Jedna długa strona z sekcjami liczy się jako jedna.',
+          en: 'Pages are, for example, Services, About, Portfolio and Contact. One long page with sections counts as one.',
+        },
         addsWhen: 'yes',
         hours: 20,
       },
       {
         id: 'landing.design',
-        text: { pl: 'Czy projekt graficzny jest gotowy?', en: 'Is the visual design ready?' },
+        text: { pl: 'Czy masz gotowy projekt graficzny strony?', en: 'Do you have a finished design for the website?' },
+        hint: {
+          pl: 'Czyli makiety, np. w Figmie, które pokazują kolory, układ i zdjęcia. Samo logo to jeszcze nie projekt.',
+          en: 'That means mock-ups, for example in Figma, showing colours, layout and photos. A logo alone is not a design.',
+        },
         addsWhen: 'no',
         hours: 16,
       },
@@ -360,7 +456,14 @@ export const CATALOG: readonly Feature[] = [
     questions: [
       {
         id: 'cms.editor',
-        text: { pl: 'Czy wpisy mają być edytowane w panelu?', en: 'Should posts be edited in an admin panel?' },
+        text: {
+          pl: 'Czy chcesz sam dodawać i zmieniać wpisy na blogu?',
+          en: 'Do you want to add and edit blog posts yourself?',
+        },
+        hint: {
+          pl: '„Tak” oznacza panel, w którym piszesz i publikujesz bez programisty. „Nie” oznacza, że wpisy podmieniam ja.',
+          en: '“Yes” means a panel where you write and publish without a developer. “No” means I update the posts for you.',
+        },
         addsWhen: 'yes',
         hours: 20,
       },
@@ -381,7 +484,11 @@ export const CATALOG: readonly Feature[] = [
     questions: [
       {
         id: 'languages.texts',
-        text: { pl: 'Czy tłumaczenia są gotowe?', en: 'Are the translations ready?' },
+        text: { pl: 'Czy masz już gotowe tłumaczenia tekstów?', en: 'Are the translated texts ready?' },
+        hint: {
+          pl: 'Chodzi o teksty we wszystkich językach strony. Jeśli ich nie ma, dolicza się czas na ich zebranie i wstawienie w kilku turach.',
+          en: 'That is, the texts in every language of the site. If they are missing, extra time covers collecting them and adding them in several rounds.',
+        },
         addsWhen: 'no',
         hours: 12,
       },
@@ -405,7 +512,11 @@ export const CATALOG: readonly Feature[] = [
     questions: [
       {
         id: 'map.size',
-        text: { pl: 'Czy punktów może być ponad 500?', en: 'Can there be more than 500 markers?' },
+        text: { pl: 'Czy na mapie może być ponad 500 punktów?', en: 'Can the map show more than 500 markers?' },
+        hint: {
+          pl: 'Np. sklepów albo paczkomatów. Przy dużej liczbie trzeba je łączyć w grupy, bo inaczej mapa zwalnia i staje się nieczytelna.',
+          en: 'For example shops or parcel lockers. With many of them, markers have to be grouped, or the map gets slow and hard to read.',
+        },
         addsWhen: 'yes',
         hours: 12,
       },
@@ -431,7 +542,11 @@ export const CATALOG: readonly Feature[] = [
         id: 'profile.delete',
         text: {
           pl: 'Czy użytkownik ma sam usuwać konto i pobierać swoje dane?',
-          en: 'Should users delete their account and download their data themselves?',
+          en: 'Should people delete their account and download their data themselves?',
+        },
+        hint: {
+          pl: 'RODO daje do tego prawo. Można to zrobić przyciskiem w profilu albo obsługiwać takie prośby ręcznie, przez e-mail.',
+          en: 'GDPR gives people this right. It can be a button in the profile, or you can handle such requests by hand, by email.',
         },
         addsWhen: 'yes',
         hours: 12,
@@ -456,7 +571,11 @@ export const CATALOG: readonly Feature[] = [
     questions: [
       {
         id: 'ai.provider',
-        text: { pl: 'Czy dostawca modelu jest już wybrany?', en: 'Is the model provider already chosen?' },
+        text: { pl: 'Czy dostawca AI jest już wybrany?', en: 'Is the AI provider already chosen?' },
+        hint: {
+          pl: 'Np. Claude albo OpenAI. Jeśli nie, porównam na Twoich przykładach jakość odpowiedzi i koszty.',
+          en: 'For example Claude or OpenAI. If not, I will compare answer quality and cost on your own examples.',
+        },
         addsWhen: 'no',
         hours: 10,
       },
@@ -478,7 +597,14 @@ export const CATALOG: readonly Feature[] = [
     questions: [
       {
         id: 'import.format',
-        text: { pl: 'Czy format pliku jest stały?', en: 'Is the file format fixed?' },
+        text: {
+          pl: 'Czy importowane pliki mają zawsze ten sam układ kolumn?',
+          en: 'Do the imported files always have the same columns?',
+        },
+        hint: {
+          pl: 'Jeśli każdy dostawca przysyła inny arkusz, potrzebny jest ekran, na którym użytkownik wskaże, co jest nazwą, a co ceną.',
+          en: 'If every supplier sends a different sheet, people need a screen to say which column is the name and which is the price.',
+        },
         addsWhen: 'no',
         hours: 12,
       },
@@ -502,7 +628,14 @@ export const CATALOG: readonly Feature[] = [
     questions: [
       {
         id: 'kanban.columns',
-        text: { pl: 'Czy użytkownik sam tworzy kolumny?', en: 'Can users create their own columns?' },
+        text: {
+          pl: 'Czy użytkownik ma sam dodawać kolumny na tablicy?',
+          en: 'Should people add their own columns to the board?',
+        },
+        hint: {
+          pl: '„Nie” oznacza stałe kolumny, np. Do zrobienia, W toku, Gotowe. „Tak” pozwala dodać np. „Czeka na klienta”.',
+          en: '“No” means fixed columns, such as To do, In progress and Done. “Yes” lets people add one like “Waiting for customer”.',
+        },
         addsWhen: 'yes',
         hours: 10,
       },
@@ -520,7 +653,14 @@ export const CATALOG: readonly Feature[] = [
     questions: [
       {
         id: 'audit.restore',
-        text: { pl: 'Czy ma przywracać poprzednią wersję?', en: 'Should it restore earlier versions?' },
+        text: {
+          pl: 'Czy z historii zmian ma się dać przywrócić starszą wersję?',
+          en: 'Should people be able to restore an older version from the history?',
+        },
+        hint: {
+          pl: 'Sama historia pokazuje, kto i co zmienił. Przywracanie działa jak „cofnij”, także po kilku dniach.',
+          en: 'The history alone shows who changed what. Restoring works like “undo”, even days later.',
+        },
         addsWhen: 'yes',
         hours: 16,
       },
@@ -539,7 +679,14 @@ export const CATALOG: readonly Feature[] = [
     questions: [
       {
         id: 'twofa.sms',
-        text: { pl: 'Czy kody mają przychodzić SMS-em?', en: 'Should codes arrive by SMS?' },
+        text: {
+          pl: 'Czy kody do logowania mają przychodzić SMS-em?',
+          en: 'Should sign-in codes arrive by text message?',
+        },
+        hint: {
+          pl: 'Tańsza opcja to aplikacja z kodami, np. Google Authenticator. SMS wymaga podłączenia płatnej bramki i kosztuje za każdą wiadomość.',
+          en: 'The cheaper option is a code app such as Google Authenticator. Text messages need a paid gateway and cost money each time.',
+        },
         addsWhen: 'yes',
         hours: 8,
       },
@@ -563,7 +710,11 @@ export const CATALOG: readonly Feature[] = [
     questions: [
       {
         id: 'teams.many',
-        text: { pl: 'Czy jedna osoba może być w kilku zespołach?', en: 'Can one person belong to several teams?' },
+        text: { pl: 'Czy jedna osoba może należeć do kilku zespołów?', en: 'Can one person belong to several teams?' },
+        hint: {
+          pl: 'Np. księgowa, która obsługuje trzy firmy i przełącza się między nimi bez wylogowania.',
+          en: 'For example an accountant who works for three companies and switches between them without signing out.',
+        },
         addsWhen: 'yes',
         hours: 14,
       },
@@ -587,7 +738,11 @@ export const CATALOG: readonly Feature[] = [
     questions: [
       {
         id: 'subscriptions.trial',
-        text: { pl: 'Czy ma być okres próbny?', en: 'Is there a trial period?' },
+        text: { pl: 'Czy abonament ma mieć darmowy okres próbny?', en: 'Should the subscription have a free trial?' },
+        hint: {
+          pl: 'Np. 14 dni za darmo, a potem automatyczna płatność albo blokada dostępu. Dochodzą przypomnienia przed końcem okresu.',
+          en: 'For example 14 days free, then an automatic payment or blocked access. Reminders before the trial ends are part of it.',
+        },
         addsWhen: 'yes',
         hours: 8,
       },
@@ -608,7 +763,14 @@ export const CATALOG: readonly Feature[] = [
     questions: [
       {
         id: 'invoices.ksef',
-        text: { pl: 'Czy potrzebna jest integracja z KSeF?', en: 'Is KSeF integration needed?' },
+        text: {
+          pl: 'Czy faktury mają trafiać automatycznie do KSeF?',
+          en: 'Should invoices be sent to KSeF automatically?',
+        },
+        hint: {
+          pl: 'KSeF to państwowy system e-faktur. „Nie” wystarczy, jeśli faktury wystawiasz w programie księgowym, który już się z nim łączy.',
+          en: 'KSeF is the Polish national e-invoicing system. “No” is enough if you issue invoices in accounting software that already connects to it.',
+        },
         addsWhen: 'yes',
         hours: 50,
       },
@@ -626,7 +788,14 @@ export const CATALOG: readonly Feature[] = [
     questions: [
       {
         id: 'coupons.stack',
-        text: { pl: 'Czy kody można łączyć?', en: 'Can codes be combined?' },
+        text: {
+          pl: 'Czy klient może użyć kilku kodów rabatowych naraz?',
+          en: 'Can a customer use several discount codes at once?',
+        },
+        hint: {
+          pl: 'Np. „-10%” i „darmowa dostawa” w jednym zamówieniu. Trzeba wtedy ustalić, w jakiej kolejności liczą się rabaty.',
+          en: 'For example “10% off” and “free delivery” in one order. It then has to be decided in which order the discounts apply.',
+        },
         addsWhen: 'yes',
         hours: 8,
       },
@@ -647,7 +816,14 @@ export const CATALOG: readonly Feature[] = [
     questions: [
       {
         id: 'reviews.moderation',
-        text: { pl: 'Czy opinie mają czekać na akceptację?', en: 'Should reviews wait for approval?' },
+        text: {
+          pl: 'Czy opinie mają czekać na Twoją zgodę przed publikacją?',
+          en: 'Should reviews wait for your approval before they appear?',
+        },
+        hint: {
+          pl: '„Tak” oznacza listę oczekujących opinii z przyciskami „Opublikuj” i „Odrzuć”. „Nie” oznacza, że opinia widoczna jest od razu.',
+          en: '“Yes” means a list of waiting reviews with “Publish” and “Reject” buttons. “No” means a review shows up at once.',
+        },
         addsWhen: 'yes',
         hours: 8,
       },
@@ -665,7 +841,11 @@ export const CATALOG: readonly Feature[] = [
     questions: [
       {
         id: 'newsletter.tool',
-        text: { pl: 'Czy narzędzie do wysyłki jest wybrane?', en: 'Is the mailing tool chosen?' },
+        text: { pl: 'Czy masz już narzędzie do wysyłki newslettera?', en: 'Do you already have a newsletter tool?' },
+        hint: {
+          pl: 'Np. MailerLite, GetResponse albo Mailchimp. Formularz na stronie dopisuje do niego nowe adresy.',
+          en: 'For example MailerLite, GetResponse or Mailchimp. The form on the site adds new addresses to it.',
+        },
         addsWhen: 'no',
         hours: 4,
       },
@@ -686,7 +866,14 @@ export const CATALOG: readonly Feature[] = [
     questions: [
       {
         id: 'gallery.panel',
-        text: { pl: 'Czy zdjęcia mają być dodawane w panelu?', en: 'Should photos be added in an admin panel?' },
+        text: {
+          pl: 'Czy chcesz sam dodawać zdjęcia do galerii?',
+          en: 'Do you want to add photos to the gallery yourself?',
+        },
+        hint: {
+          pl: '„Tak” oznacza panel, w którym wgrywasz zdjęcia i zmieniasz ich kolejność. „Nie” oznacza, że zdjęcia podmieniam ja.',
+          en: '“Yes” means a panel where you upload and reorder photos. “No” means I update the photos for you.',
+        },
         addsWhen: 'yes',
         hours: 14,
       },
@@ -707,7 +894,14 @@ export const CATALOG: readonly Feature[] = [
     questions: [
       {
         id: 'offline.edit',
-        text: { pl: 'Czy bez sieci trzeba też edytować dane?', en: 'Must data be editable offline?' },
+        text: {
+          pl: 'Czy bez internetu trzeba też wprowadzać zmiany?',
+          en: 'Must people be able to make changes without internet?',
+        },
+        hint: {
+          pl: 'Samo przeglądanie jest prostsze. Edycja bez sieci wymaga zapamiętania zmian i wysłania ich później, a czasem pogodzenia dwóch różnych wersji.',
+          en: 'Reading alone is simpler. Editing offline means storing the changes and sending them later, sometimes reconciling two different versions.',
+        },
         addsWhen: 'yes',
         hours: 30,
       },
@@ -728,7 +922,14 @@ export const CATALOG: readonly Feature[] = [
     questions: [
       {
         id: 'integrations.docs',
-        text: { pl: 'Czy drugi system ma dokumentację API?', en: 'Does the other system have API documentation?' },
+        text: {
+          pl: 'Czy drugi system ma dokumentację dla programistów (API)?',
+          en: 'Does the other system have developer documentation (API)?',
+        },
+        hint: {
+          pl: 'Zwykle jest w pomocy producenta albo u jego wsparcia technicznego. Bez niej trzeba sprawdzać metodą prób, jak system odpowiada.',
+          en: 'It is usually in the vendor’s help pages or available from their support. Without it, how the system responds has to be found by trial and error.',
+        },
         addsWhen: 'no',
         hours: 20,
       },
@@ -745,7 +946,14 @@ export const CATALOG: readonly Feature[] = [
     questions: [
       {
         id: 'analytics.events',
-        text: { pl: 'Czy trzeba mierzyć własne zdarzenia?', en: 'Do you need custom events?' },
+        text: {
+          pl: 'Czy chcesz mierzyć konkretne działania na stronie?',
+          en: 'Do you want to measure specific actions on the site?',
+        },
+        hint: {
+          pl: 'Np. ile osób kliknęło „Zadzwoń” albo porzuciło koszyk. Podstawowa analityka pokazuje tylko liczbę wizyt i popularne strony.',
+          en: 'For example how many people clicked “Call” or left their cart. Basic analytics shows only visits and popular pages.',
+        },
         addsWhen: 'yes',
         hours: 8,
       },
@@ -763,7 +971,14 @@ export const CATALOG: readonly Feature[] = [
     questions: [
       {
         id: 'orders.courier',
-        text: { pl: 'Czy status ma pochodzić od kuriera?', en: 'Should the status come from the courier?' },
+        text: {
+          pl: 'Czy status zamówienia ma pochodzić od firmy kurierskiej?',
+          en: 'Should the order status come from the courier company?',
+        },
+        hint: {
+          pl: '„Tak” oznacza automatyczne statusy, np. z InPostu albo DPD. „Nie” oznacza, że status zmieniasz ręcznie.',
+          en: '“Yes” means automatic updates, for example from InPost or DPD. “No” means you change the status by hand.',
+        },
         addsWhen: 'yes',
         hours: 20,
       },
@@ -784,7 +999,14 @@ export const CATALOG: readonly Feature[] = [
     questions: [
       {
         id: 'configurator.three',
-        text: { pl: 'Czy podgląd ma być w 3D?', en: 'Should the preview be in 3D?' },
+        text: {
+          pl: 'Czy produkt w konfiguratorze ma być pokazany w 3D?',
+          en: 'Should the configurator show the product in 3D?',
+        },
+        hint: {
+          pl: 'Klient może wtedy obracać model i od razu widzi zmiany. Bez 3D pokazują się zdjęcia wybranych wariantów. Modele 3D trzeba mieć lub zamówić osobno.',
+          en: 'Customers can then rotate the model and see changes at once. Without 3D, they see photos of the chosen options. The 3D models have to be supplied or ordered separately.',
+        },
         addsWhen: 'yes',
         hours: 60,
       },
@@ -805,7 +1027,14 @@ export const CATALOG: readonly Feature[] = [
     questions: [
       {
         id: 'quotes.pdf',
-        text: { pl: 'Czy oferta ma powstawać jako PDF?', en: 'Should the quote be generated as a PDF?' },
+        text: {
+          pl: 'Czy oferta dla klienta ma powstawać jako PDF?',
+          en: 'Should the quote for the customer be created as a PDF?',
+        },
+        hint: {
+          pl: 'Plik z Twoim logo, pozycjami i cenami, gotowy do wysłania. Bez tego oferta jest widoczna tylko na stronie lub w e-mailu.',
+          en: 'A file with your logo, items and prices, ready to send. Without it, the quote is visible only on the site or in an email.',
+        },
         addsWhen: 'yes',
         hours: 12,
       },
@@ -827,8 +1056,12 @@ export const CATALOG: readonly Feature[] = [
       {
         id: 'favourites.sync',
         text: {
-          pl: 'Czy lista ma być wspólna dla telefonu i komputera?',
-          en: 'Should the list sync between phone and computer?',
+          pl: 'Czy ulubione mają być takie same na telefonie i komputerze?',
+          en: 'Should favourites be the same on phone and computer?',
+        },
+        hint: {
+          pl: '„Tak” wymaga konta użytkownika. „Nie” oznacza, że lista jest zapamiętana tylko na jednym urządzeniu.',
+          en: '“Yes” requires a user account. “No” means the list is remembered on one device only.',
         },
         addsWhen: 'yes',
         hours: 8,
@@ -846,7 +1079,14 @@ export const CATALOG: readonly Feature[] = [
     questions: [
       {
         id: 'svc-figma.mobile',
-        text: { pl: 'Czy projekt zawiera widoki na telefon?', en: 'Does the design include phone views?' },
+        text: {
+          pl: 'Czy projekt w Figmie zawiera widoki na telefon?',
+          en: 'Does the Figma design include phone views?',
+        },
+        hint: {
+          pl: 'Jeśli są tylko widoki na komputer, układ na telefon trzeba dopiero wymyślić i uzgodnić.',
+          en: 'If there are only desktop views, the phone layout still has to be worked out and agreed.',
+        },
         addsWhen: 'no',
         hours: 16,
       },
@@ -863,7 +1103,14 @@ export const CATALOG: readonly Feature[] = [
     questions: [
       {
         id: 'svc-components.package',
-        text: { pl: 'Czy ma z niej korzystać kilka projektów?', en: 'Will several projects use it?' },
+        text: {
+          pl: 'Czy z biblioteki komponentów ma korzystać kilka projektów?',
+          en: 'Will several projects use the component library?',
+        },
+        hint: {
+          pl: 'Np. strona, panel i sklep z tymi samymi przyciskami. Biblioteka musi być wtedy osobnym pakietem z własnymi wersjami.',
+          en: 'For example a website, a panel and a shop with the same buttons. The library then has to be a separate package with its own versions.',
+        },
         addsWhen: 'yes',
         hours: 16,
       },
@@ -880,7 +1127,11 @@ export const CATALOG: readonly Feature[] = [
     questions: [
       {
         id: 'svc-modernise.tests',
-        text: { pl: 'Czy obecny kod ma testy?', en: 'Does the current code have tests?' },
+        text: { pl: 'Czy obecny kod ma testy automatyczne?', en: 'Does the current code have automated tests?' },
+        hint: {
+          pl: 'Testy sprawdzają, czy po zmianach wszystko działa jak dawniej. Bez nich trzeba je najpierw dopisać do najważniejszych miejsc.',
+          en: 'Tests check that everything still works after changes. Without them, the most important parts need tests first.',
+        },
         addsWhen: 'no',
         hours: 30,
       },
@@ -897,7 +1148,14 @@ export const CATALOG: readonly Feature[] = [
     questions: [
       {
         id: 'svc-tests.paths',
-        text: { pl: 'Czy ścieżek do sprawdzenia jest ponad 10?', en: 'Are there more than 10 paths to cover?' },
+        text: {
+          pl: 'Czy testy mają objąć ponad 10 scenariuszy?',
+          en: 'Should the tests cover more than 10 scenarios?',
+        },
+        hint: {
+          pl: 'Scenariusz to jedna droga użytkownika, np. „zaloguj się, dodaj produkt do koszyka i zapłać”.',
+          en: 'A scenario is one path a person takes, for example “sign in, add a product to the cart and pay”.',
+        },
         addsWhen: 'yes',
         hours: 24,
       },
@@ -914,7 +1172,14 @@ export const CATALOG: readonly Feature[] = [
     questions: [
       {
         id: 'svc-a11y.fixes',
-        text: { pl: 'Czy mam też poprawić znalezione błędy?', en: 'Should I also fix the issues found?' },
+        text: {
+          pl: 'Czy po audycie dostępności mam też poprawić błędy?',
+          en: 'Should I also fix the issues after the accessibility audit?',
+        },
+        hint: {
+          pl: 'Sam audyt to raport z listą problemów. Poprawki, np. kontrastu i obsługi klawiaturą, możesz zlecić mnie albo swojemu zespołowi.',
+          en: 'The audit itself is a report with a list of issues. The fixes, such as contrast and keyboard use, can be done by me or by your team.',
+        },
         addsWhen: 'yes',
         hours: 40,
       },
@@ -931,7 +1196,14 @@ export const CATALOG: readonly Feature[] = [
     questions: [
       {
         id: 'svc-speed.fixes',
-        text: { pl: 'Czy mam też wdrożyć poprawki?', en: 'Should I also apply the fixes?' },
+        text: {
+          pl: 'Czy po audycie szybkości mam też wdrożyć poprawki?',
+          en: 'Should I also apply the fixes after the speed audit?',
+        },
+        hint: {
+          pl: 'Sam audyt pokazuje, co spowalnia stronę. Poprawki to np. zmniejszenie zdjęć i usunięcie zbędnych skryptów.',
+          en: 'The audit itself shows what slows the site down. Fixes are, for example, smaller images and fewer unnecessary scripts.',
+        },
         addsWhen: 'yes',
         hours: 24,
       },
@@ -948,7 +1220,14 @@ export const CATALOG: readonly Feature[] = [
     questions: [
       {
         id: 'svc-seo.large',
-        text: { pl: 'Czy strona ma ponad 100 podstron?', en: 'Does the site have more than 100 pages?' },
+        text: {
+          pl: 'Czy strona, na której poprawiam SEO, ma ponad 100 podstron?',
+          en: 'Does the site that needs SEO have more than 100 pages?',
+        },
+        hint: {
+          pl: 'Każdy produkt i wpis na blogu to osobna podstrona. Przy dużej liczbie poprawki trzeba zautomatyzować.',
+          en: 'Every product and blog post is a separate page. With many of them, the fixes have to be automated.',
+        },
         addsWhen: 'yes',
         hours: 16,
       },
@@ -965,7 +1244,11 @@ export const CATALOG: readonly Feature[] = [
     questions: [
       {
         id: 'svc-migration.auto',
-        text: { pl: 'Czy podstron jest ponad 50?', en: 'Are there more than 50 pages?' },
+        text: { pl: 'Czy do przeniesienia jest ponad 50 podstron?', en: 'Are there more than 50 pages to move?' },
+        hint: {
+          pl: 'Licz też wpisy na blogu i produkty. Małą stronę przenosi się ręcznie, a do dużej trzeba napisać skrypt.',
+          en: 'Count blog posts and products too. A small site is moved by hand, a large one needs a script.',
+        },
         addsWhen: 'yes',
         hours: 20,
       },
@@ -982,7 +1265,14 @@ export const CATALOG: readonly Feature[] = [
     questions: [
       {
         id: 'svc-review.call',
-        text: { pl: 'Czy omówić wyniki z zespołem?', en: 'Should I go through the results with the team?' },
+        text: {
+          pl: 'Czy omówić wyniki przeglądu kodu z Twoim zespołem?',
+          en: 'Should I go through the code review with your team?',
+        },
+        hint: {
+          pl: 'Spotkanie online z pokazaniem najważniejszych uwag i odpowiedziami na pytania. Bez niego dostajesz raport na piśmie.',
+          en: 'An online meeting to show the main findings and answer questions. Without it, you get a written report.',
+        },
         addsWhen: 'yes',
         hours: 4,
       },
@@ -999,7 +1289,14 @@ export const CATALOG: readonly Feature[] = [
     questions: [
       {
         id: 'svc-deploy.staging',
-        text: { pl: 'Czy potrzebna jest wersja testowa?', en: 'Do you need a staging version?' },
+        text: {
+          pl: 'Czy potrzebujesz osobnej wersji testowej strony?',
+          en: 'Do you need a separate test version of the site?',
+        },
+        hint: {
+          pl: 'To kopia pod innym adresem, na której sprawdzasz zmiany, zanim zobaczą je klienci.',
+          en: 'It is a copy at another address, where you check changes before customers see them.',
+        },
         addsWhen: 'yes',
         hours: 6,
       },
@@ -1016,7 +1313,11 @@ export const CATALOG: readonly Feature[] = [
     questions: [
       {
         id: 'svc-training.video',
-        text: { pl: 'Czy nagrać instrukcję wideo?', en: 'Should I record a video guide?' },
+        text: { pl: 'Czy nagrać instrukcję obsługi wideo?', en: 'Should I record a video guide?' },
+        hint: {
+          pl: 'Krótkie nagrania ekranu, do których zespół może wracać. Bez nich zostaje instrukcja na piśmie.',
+          en: 'Short screen recordings your team can come back to. Without them, there is a written manual.',
+        },
         addsWhen: 'yes',
         hours: 6,
       },
@@ -1033,7 +1334,14 @@ export const CATALOG: readonly Feature[] = [
     questions: [
       {
         id: 'svc-care.fast',
-        text: { pl: 'Czy potrzebna jest reakcja w 24 godziny?', en: 'Do you need a response within 24 hours?' },
+        text: {
+          pl: 'Czy na zgłoszenia mam reagować w ciągu 24 godzin?',
+          en: 'Should I respond to reports within 24 hours?',
+        },
+        hint: {
+          pl: 'Ważne, gdy na stronie sprzedajesz i awaria oznacza straty. Bez tego zgłoszenia obsługuję w najbliższych dniach roboczych.',
+          en: 'It matters when you sell on the site and an outage costs money. Without it, I handle reports over the next working days.',
+        },
         addsWhen: 'yes',
         hours: 15,
       },
@@ -1055,7 +1363,11 @@ export const CATALOG: readonly Feature[] = [
     questions: [
       {
         id: 'new-app.design',
-        text: { pl: 'Czy projekt graficzny jest gotowy?', en: 'Is the visual design ready?' },
+        text: { pl: 'Czy masz gotowy projekt graficzny aplikacji?', en: 'Do you have a finished design for the app?' },
+        hint: {
+          pl: 'Czyli makiety ekranów, np. w Figmie. Jeśli ich nie ma, wygląd i układ trzeba dopiero zaprojektować.',
+          en: 'That means mock-ups of the screens, for example in Figma. If there are none, the look and layout still have to be designed.',
+        },
         addsWhen: 'no',
         hours: 40,
       },

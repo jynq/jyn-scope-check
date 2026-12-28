@@ -67,6 +67,8 @@ src/
 
 ### Jak dodać funkcję
 
+Każde pytanie musi być zrozumiałe bez kontekstu i mieć `hint`, czyli proste wyjaśnienie z przykładem.
+
 Dopisz wpis w `src/core/catalog.ts` (pole `group` decyduje, gdzie pokaże się na liście) i opis testowy w `src/core/__tests__/briefs.ts`. Wzorce działają na tekście małymi literami i bez polskich znaków.
 
 ## Publikacja

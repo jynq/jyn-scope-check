@@ -1,4 +1,5 @@
 import { feature } from '../../core/catalog'
+import { Hint } from '../Hint'
 import { useStore } from '../store'
 import type { ScopeView } from '../useScope'
 import { useT } from '../useT'
@@ -15,11 +16,14 @@ export function QuestionsStep({ scope: { quote } }: { scope: ScopeView }) {
     <>
       <p className="lead">{t('questionsLead')}</p>
       <ul className="questions">
-        {questions.map(({ id, text, hours, from }) => (
+        {questions.map(({ id, text, hint, addsWhen, hours, from }) => (
           <li key={id}>
             <p>
               {text[lang]}
-              <span className="muted">{t('questionHours', { name: feature(from).name[lang], hours })}</span>
+              <Hint id={`hint-${id}`} label={t('explain', { question: text[lang] })} text={hint[lang]} />
+              <span className="muted">
+                {t('questionHours', { name: feature(from).name[lang], answer: t(addsWhen), hours })}
+              </span>
             </p>
             <div className="answers" role="group" aria-label={text[lang]}>
               {(['yes', 'no'] as const).map((value) => (

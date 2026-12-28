@@ -7,6 +7,7 @@ export type Range = { min: number; max: number }
 export type Question = {
   id: string
   text: Text
+  hint: Text
   /** The answer that means more work. */
   addsWhen: Answer
   /** Extra hours when the answer is `addsWhen`. */
