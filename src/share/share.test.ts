@@ -49,7 +49,7 @@ describe('markdown', () => {
     const md = toMarkdown(scope, roles)
     expect(md).toMatch(/\*\*108–164 godz\.\*\*, od 10\s800 zł netto/)
     expect(md).toContain('- [ ] Macierz uprawnień')
-    expect(md).toContain('Czy klient może tworzyć własne role? **Tak**')
+    expect(md).toContain('Czy Twoi klienci mają sami tworzyć nowe role? **Tak**')
     expect(md).not.toContain('Eksport')
   })
 })
@@ -65,7 +65,7 @@ describe('contact link', () => {
     expect(message).toContain('Rodzaj projektu: Istniejący projekt')
     expect(message).toContain('Kto zrobi backend? Potrzebuję prostego backendu (Usługa eksperymentalna)')
     expect(message).toMatch(/108–164 godz\., od 10\s800 zł netto/)
-    expect(message).toContain('- Czy klient może tworzyć własne role? Tak')
+    expect(message).toContain('- Czy Twoi klienci mają sami tworzyć nowe role? Tak')
     expect(fromHash(new URL(message.split(' ').at(-1)!).hash)).toEqual(scope)
   })
 
