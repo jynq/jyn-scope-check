@@ -1,4 +1,5 @@
 import { create } from 'zustand'
+import type { ProjectKind } from '../core/project'
 import type { Answer, Lang } from '../core/types'
 import { EXAMPLES } from '../i18n'
 import { fromHash, toHash, type Scope } from '../share/link'
@@ -12,13 +13,14 @@ function detectLang(): Lang {
 
 function initialScope(): Scope {
   const lang = detectLang()
-  return fromHash(location.hash) ?? { lang, brief: EXAMPLES[lang][0], answers: {}, off: [], added: [] }
+  return fromHash(location.hash) ?? { lang, brief: EXAMPLES[lang][0], answers: {}, off: [], added: [], kind: null }
 }
 
 type Store = Scope & {
   setLang: (lang: Lang) => void
   setBrief: (brief: string) => void
   startFrom: (brief: string) => void
+  setKind: (kind: ProjectKind) => void
   /** Choosing the same answer again clears it. */
   answer: (questionId: string, value: Answer) => void
   toggle: (featureId: string) => void
@@ -38,7 +40,8 @@ export const useStore = create<Store>((set) => ({
     })
   },
   setBrief: (brief) => set({ brief }),
-  startFrom: (brief) => set({ brief, answers: {}, off: [], added: [] }),
+  startFrom: (brief) => set({ brief, answers: {}, off: [], added: [], kind: null }),
+  setKind: (kind) => set({ kind }),
   answer: (id, value) =>
     set(({ answers }) => {
       const { [id]: previous, ...rest } = answers

@@ -1,5 +1,6 @@
-import { BASE_ID, feature } from '../core/catalog'
+import { feature } from '../core/catalog'
 import { estimate, openQuestions, priceFrom } from '../core/estimate'
+import { isPickable } from '../core/project'
 import type { Question, Text } from '../core/types'
 import { formatPrice, questionCount } from '../i18n'
 import { useStore } from './store'
@@ -21,7 +22,7 @@ export function LineItem({ id, addedFor = [] }: { id: string; addedFor?: string[
           type="checkbox"
           aria-label={t('include', { name: name[lang] })}
           checked={included}
-          disabled={id === BASE_ID}
+          disabled={!isPickable(id)}
           onChange={() => toggle(id)}
         />
       </label>
