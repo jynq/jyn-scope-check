@@ -1,5 +1,7 @@
 import { create } from 'zustand'
-import type { ProjectKind } from '../core/project'
+import { feature } from '../core/catalog'
+import { fitsWebsite, isPickable, type Backend, type ProjectKind } from '../core/project'
+import { recognize } from '../core/recognize'
 import type { Answer, Lang } from '../core/types'
 import { EXAMPLES } from '../i18n'
 import { fromHash, toHash, type Scope } from '../share/link'
@@ -11,26 +13,35 @@ function detectLang(): Lang {
   return navigator.language.toLowerCase().startsWith('pl') ? 'pl' : 'en'
 }
 
-function initialScope(): Scope {
-  const lang = detectLang()
-  return fromHash(location.hash) ?? { lang, brief: EXAMPLES[lang][0], answers: {}, off: [], added: [], kind: null }
-}
+const EMPTY = { brief: '', answers: {}, off: [], added: [], kind: null, backend: null }
+
+const linked = fromHash(location.hash)
+export const openedFromLink = linked !== null
 
 type Store = Scope & {
+  /** Features switched off because the visitor chose a business website. */
+  aside: string[]
+  /** The website page was added by choosing the project type, not by the visitor. */
+  autoLanding: boolean
   setLang: (lang: Lang) => void
   setBrief: (brief: string) => void
   startFrom: (brief: string) => void
   setKind: (kind: ProjectKind) => void
+  setBackend: (backend: Backend) => void
   /** Choosing the same answer again clears it. */
   answer: (questionId: string, value: Answer) => void
   toggle: (featureId: string) => void
-  /** Picks a feature by hand, or takes it out of the scope again. */
-  pick: (featureId: string, inScope: boolean) => void
   open: (scope: Scope) => void
 }
 
+const without = (list: readonly string[], remove: readonly string[]) => list.filter((id) => !remove.includes(id))
+const inScope = ({ brief, added, off }: Pick<Scope, 'brief' | 'added' | 'off'>) =>
+  without(recognize(brief, added).ids, off).filter(isPickable)
+
 export const useStore = create<Store>((set) => ({
-  ...initialScope(),
+  ...(linked ?? { ...EMPTY, lang: detectLang() }),
+  aside: [],
+  autoLanding: false,
   setLang: (lang) => {
     save('lang', lang)
     // An untouched example changes language too. The visitor's own words never do.
@@ -40,21 +51,42 @@ export const useStore = create<Store>((set) => ({
     })
   },
   setBrief: (brief) => set({ brief }),
-  startFrom: (brief) => set({ brief, answers: {}, off: [], added: [], kind: null }),
-  setKind: (kind) => set({ kind }),
+  startFrom: (brief) => set({ ...EMPTY, brief, aside: [], autoLanding: false }),
+  setKind: (kind) =>
+    set((s) => {
+      if (kind !== 'website') {
+        return {
+          kind,
+          off: without(s.off, s.aside),
+          added: s.autoLanding ? without(s.added, ['landing']) : s.added,
+          aside: [],
+          autoLanding: false,
+        }
+      }
+      const current = inScope(s)
+      const aside = current.filter((id) => !fitsWebsite(id))
+      const hasPages = current.includes('landing') || current.includes('cms')
+      return {
+        kind,
+        aside: [...new Set([...s.aside, ...aside])],
+        autoLanding: s.autoLanding || !hasPages,
+        off: [...without(s.off, hasPages ? [] : ['landing']), ...aside],
+        added: hasPages ? s.added : [...without(s.added, ['landing']), 'landing'],
+      }
+    }),
+  setBackend: (backend) => set({ backend }),
   answer: (id, value) =>
     set(({ answers }) => {
       const { [id]: previous, ...rest } = answers
       return { answers: previous === value ? rest : { ...rest, [id]: value } }
     }),
-  toggle: (id) => set(({ off }) => ({ off: off.includes(id) ? off.filter((x) => x !== id) : [...off, id] })),
-  pick: (id, inScope) =>
-    set(({ off, added }) =>
-      inScope
-        ? { added: added.filter((x) => x !== id), off: [...off, id] }
-        : { added: [...added.filter((x) => x !== id), id], off: off.filter((x) => x !== id) },
-    ),
-  open: (scope) => set(scope),
+  toggle: (id) =>
+    set((s) => {
+      if (inScope(s).includes(id)) return { added: without(s.added, [id]), off: [...s.off, id] }
+      const back = [id, feature(id).needs ?? id]
+      return { added: [...s.added, id], off: without(s.off, back), aside: without(s.aside, back) }
+    }),
+  open: (scope) => set({ ...scope, aside: [], autoLanding: false }),
 }))
 
 /** Keeps the address in step with the scope, so a reload or a copied address brings it back. */

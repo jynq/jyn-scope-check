@@ -1,69 +1,53 @@
-import { useEffect, useMemo } from 'react'
-import { priceFrom } from '../core/estimate'
-import { estimateProject, fitsWebsite, PRICE_LIST, resolveKind, withProjectStart } from '../core/project'
-import { recognize } from '../core/recognize'
-import { formatPrice } from '../i18n'
-import { Actions } from './Actions'
-import { Brief } from './Brief'
+import { useEffect, useRef, useState } from 'react'
+import { isPickable } from '../core/project'
+import { Dock } from './Dock'
 import { Header } from './Header'
-import { KindPicker } from './KindPicker'
-import { LineItem } from './LineItem'
-import { Picker } from './Picker'
-import { Recognized } from './Recognized'
-import { syncHash, useStore } from './store'
+import { FeaturesStep } from './steps/FeaturesStep'
+import { ProjectStep } from './steps/ProjectStep'
+import { QuestionsStep } from './steps/QuestionsStep'
+import { ResultStep } from './steps/ResultStep'
+import { STEPS } from './stepList'
+import { Steps } from './Steps'
+import { openedFromLink, syncHash } from './store'
+import { useScope } from './useScope'
 import { useT } from './useT'
 
 export function App() {
   const { lang, t } = useT()
-  const brief = useStore((s) => s.brief)
-  const answers = useStore((s) => s.answers)
-  const off = useStore((s) => s.off)
-  const added = useStore((s) => s.added)
-  const recognition = useMemo(() => recognize(brief, added), [brief, added])
-  const chosenKind = useStore((s) => s.kind)
-  const features = recognition.ids.filter((id) => !off.includes(id))
-  const kind = resolveKind(features, chosenKind)
-  const included = withProjectStart(features, kind)
-  const total = estimateProject(included, answers, kind)
+  const scope = useScope()
+  const [step, setStep] = useState(openedFromLink ? STEPS.length - 1 : 0)
+  const heading = useRef<HTMLHeadingElement>(null)
+  const ready = scope.features.some(isPickable)
+  const current = ready ? step : Math.min(step, 1)
 
   useEffect(syncHash, [])
   useEffect(() => {
     document.documentElement.lang = lang
   }, [lang])
 
+  const go = (next: number) => {
+    setStep(next)
+    scrollTo({ top: 0 })
+    requestAnimationFrame(() => heading.current?.focus({ preventScroll: true }))
+  }
+
+  const { title, key } = STEPS[current]
   return (
     <div className="app">
       <Header />
       <main>
-        <div className="input">
-          <Brief />
-          <Picker inScope={included} />
-        </div>
-        <div className="scope">
-          {recognition.ids.length === 0 ? (
-            <p className="empty">{t('empty')}</p>
-          ) : (
-            <>
-              {brief.trim() && <Recognized brief={brief} recognition={recognition} />}
-              <KindPicker kind={kind} websiteAllowed={fitsWebsite(features)} />
-              <ul className="items">
-                {withProjectStart(recognition.ids, kind).map((id) => (
-                  <LineItem key={id} id={id} addedFor={recognition.addedFor[id]} />
-                ))}
-              </ul>
-              <div className="total">
-                <h2>{t('total')}</h2>
-                <output>
-                  <strong>{t('hours', { min: total.min, max: total.max })}</strong>{' '}
-                  <span className="muted">{t('priceNet', { price: formatPrice(lang, priceFrom(total)) })}</span>
-                </output>
-                {total.raised && <p className="muted">{t('raised', { price: formatPrice(lang, PRICE_LIST[kind]) })}</p>}
-              </div>
-              <Actions ids={included} kind={kind} />
-            </>
-          )}
-        </div>
+        <Steps current={current} ready={ready} onSelect={go} />
+        <section className="panel">
+          <h1 ref={heading} tabIndex={-1}>
+            {t(title)}
+          </h1>
+          {key === 'project' && <ProjectStep scope={scope} />}
+          {key === 'features' && <FeaturesStep scope={scope} />}
+          {key === 'questions' && <QuestionsStep scope={scope} />}
+          {key === 'result' && <ResultStep scope={scope} />}
+        </section>
       </main>
+      <Dock scope={scope} step={current} ready={ready} onStep={go} />
     </div>
   )
 }
