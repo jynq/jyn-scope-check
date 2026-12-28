@@ -1,14 +1,15 @@
 import { useEffect, useState } from 'react'
-import { PRICE_LIST, type ProjectKind } from '../core/project'
-import { formatPrice } from '../i18n'
+import type { Quote } from '../core/project'
 import { contactUrl } from '../share/contact'
 import { toHash } from '../share/link'
 import { toMarkdown } from '../share/markdown'
 import { useStore } from './store'
 import { useT } from './useT'
 
-export function Actions({ ids, kind }: { ids: string[]; kind: ProjectKind }) {
-  const { lang, t } = useT()
+const APP_URL: string = import.meta.env.VITE_APP_URL ?? `${location.origin}${location.pathname}`
+
+export function Actions({ quote }: { quote: Quote }) {
+  const { t } = useT()
   const scope = useStore()
   const [message, setMessage] = useState<'copied' | 'copyFailed' | null>(null)
 
@@ -26,28 +27,21 @@ export function Actions({ ids, kind }: { ids: string[]; kind: ProjectKind }) {
       setMessage('copyFailed')
     }
   }
-  const appUrl = `${location.origin}${location.pathname}`
 
   return (
     <div className="actions">
-      <a className="primary" href={contactUrl(scope, ids, kind, appUrl)} target="_blank" rel="noopener">
+      <a className="button primary" href={contactUrl(scope, quote, APP_URL)} target="_blank" rel="noopener">
         {t('contact')}
       </a>
-      <button type="button" onClick={() => copy(toMarkdown(scope, ids, kind))}>
+      <button type="button" className="button" onClick={() => copy(toMarkdown(scope, quote))}>
         {t('copy')}
       </button>
-      <button type="button" onClick={() => copy(`${appUrl}${toHash(scope)}`)}>
+      <button type="button" className="button" onClick={() => copy(`${APP_URL}${toHash(scope)}`)}>
         {t('copyLink')}
       </button>
       <p role="status">{message && t(message)}</p>
       <p className="muted">{t('contactHint')}</p>
-      <p className="muted">
-        {t('disclaimer', {
-          app: formatPrice(lang, PRICE_LIST.app),
-          website: formatPrice(lang, PRICE_LIST.website),
-          rate: PRICE_LIST.extension,
-        })}
-      </p>
+      <p className="muted">{t('disclaimer')}</p>
     </div>
   )
 }

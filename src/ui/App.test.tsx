@@ -6,96 +6,137 @@ import { useStore } from './store'
 
 beforeEach(() => {
   vi.stubGlobal('matchMedia', () => ({ matches: false, addEventListener() {}, removeEventListener() {} }))
+  vi.stubGlobal('scrollTo', () => {})
   localStorage.clear()
   document.documentElement.dataset.theme = 'light'
   useStore.setState({
     lang: 'pl',
-    brief: 'panel ról z eksportem CSV i filtrowaniem',
+    brief: '',
     answers: {},
     off: [],
     added: [],
-    kind: 'extension',
+    aside: [],
+    autoLanding: false,
+    kind: null,
+    backend: null,
   })
   render(<App />)
 })
 
-const total = () => screen.getByRole('heading', { name: /Razem|Total/ }).parentElement!
+const user = userEvent.setup()
+const button = (name: string | RegExp) => screen.getByRole('button', { name })
+const radio = (name: RegExp) => screen.getByRole('radio', { name })
+const feature = (name: RegExp) => screen.getByRole('checkbox', { name })
+const total = () => document.querySelector('output')!
+const example = () => user.click(button('sklep B2B z płatnościami, ale bez logowania'))
+const next = () => user.click(button('Dalej'))
 
-it('recounts the total after an answer and after switching an item off', async () => {
-  const user = userEvent.setup()
-  expect(total()).toHaveTextContent('29–92 godz.')
+it('walks from the description to the result', async () => {
+  await example()
+  await user.click(radio(/Już jest/))
+  expect(total()).toHaveTextContent('od 8200 zł netto')
 
-  const question = screen.getByRole('group', { name: 'Czy klient może tworzyć własne role?', hidden: true })
-  await user.click(within(question).getByText('Nie'))
-  expect(total()).toHaveTextContent('29–82 godz.')
+  await next()
+  expect(feature(/^Płatności/)).toBeChecked()
+  expect(feature(/^Logowanie ?Logowanie/)).not.toBeChecked()
 
-  await user.click(screen.getByRole('checkbox', { name: 'Uwzględnij: Eksport do pliku' }))
-  expect(total()).toHaveTextContent('26–70 godz.')
+  await next()
+  const question = screen.getByRole('group', { name: 'Czy dostawca płatności jest już wybrany?' })
+  await user.click(within(question).getByRole('button', { name: 'Nie' }))
+  expect(total()).toHaveTextContent('od 9200 zł netto')
+
+  await next()
+  expect(screen.getByRole('link', { name: 'Wyślij jako zapytanie' })).toHaveAttribute(
+    'href',
+    expect.stringContaining('https://jyn.com.pl/#message='),
+  )
 })
 
-it('keeps answers when the language changes', async () => {
-  useStore.setState({ answers: { 'roles.custom': 'no' } })
-  await userEvent.click(screen.getByRole('button', { name: 'EN: switch to English' }))
-  expect(total()).toHaveTextContent('29–82 h')
-  expect(screen.getByRole('textbox')).toHaveValue('role panel with CSV export and filtering')
+it('offers a simple backend as experimental and flags features beyond it', async () => {
+  await example()
+  await user.click(radio(/Potrzebuję prostego backendu.*Usługa eksperymentalna/))
+  expect(total()).toHaveTextContent('od 14 400 zł netto')
+  expect(screen.getByText(/^Te funkcje wykraczają poza prosty backend/)).toHaveTextContent('backend: Płatności.')
+})
+
+it('does not let anyone reach the result without features', async () => {
+  expect(button(/Wynik/)).toBeDisabled()
+  await next()
+  expect(button('Dalej')).toBeDisabled()
+  await user.click(feature(/^Formularz/))
+  expect(button('Dalej')).toBeEnabled()
+})
+
+it('always lets the visitor choose a business website and undo it', async () => {
+  await example()
+  await user.click(radio(/Już jest/))
+  await user.click(radio(/Strona firmowa/))
+  expect(radio(/Strona firmowa/)).toBeChecked()
+  expect(total()).toHaveTextContent('od 3000 zł netto')
+  expect(screen.getByText(/^Odłożone/)).toHaveTextContent('Lista danych, Płatności')
+  expect(screen.queryByText('Kto zrobi backend?')).not.toBeInTheDocument()
+
+  await user.click(button('Przywróć i policz jako aplikację'))
+  expect(radio(/Nowa aplikacja/)).toBeChecked()
+  expect(total()).toHaveTextContent('od 8200 zł netto')
+  await next()
+  expect(feature(/^Płatności/)).toBeChecked()
+})
+
+it('offers only website features for a business website', async () => {
+  await user.click(radio(/Strona firmowa/))
+  await next()
+  expect(feature(/^Strona firmowa/)).toBeChecked()
+  expect(screen.queryByRole('checkbox', { name: /^Płatności/ })).not.toBeInTheDocument()
+})
+
+it('filters by category, size, text and selection', async () => {
+  await next()
+  await user.click(button(/^Usługi/))
+  expect(feature(/^Audyt dostępności WCAG/)).toBeInTheDocument()
+  expect(screen.queryByRole('checkbox', { name: /^Lista danych/ })).not.toBeInTheDocument()
+
+  await user.click(button('Do 10 godz.'))
+  expect(screen.queryByRole('checkbox', { name: /^Audyt dostępności WCAG/ })).not.toBeInTheDocument()
+
+  await user.type(screen.getByRole('searchbox'), 'płatności')
+  await user.click(button('Wyczyść filtry'))
+  await user.type(screen.getByRole('searchbox'), 'PLATNOSCI')
+  await user.click(feature(/^Płatności/))
+  await user.clear(screen.getByRole('searchbox'))
+  await user.click(button(/^Tylko wybrane/))
+  expect(screen.getAllByRole('checkbox')).toHaveLength(1)
+})
+
+it('adds a list that filtering needs, and brings it back after it was removed', async () => {
+  await next()
+  await user.click(feature(/^Filtrowanie/))
+  expect(feature(/^Lista danych ?Dodane, bo wymaga tego: Filtrowanie/)).toBeChecked()
+  await user.click(feature(/^Lista danych/))
+  await user.click(feature(/^Filtrowanie/))
+  await user.click(feature(/^Filtrowanie/))
+  expect(feature(/^Lista danych/)).toBeChecked()
+})
+
+it('changes the language of an example but not of the visitor’s own words', async () => {
+  await example()
+  await user.click(button('EN: switch to English'))
+  expect(screen.getByRole('textbox')).toHaveValue('B2B shop with payments but without login')
   expect(document.documentElement.lang).toBe('en')
-})
-
-it('never translates the words of the visitor', async () => {
-  useStore.setState({ brief: 'mój własny formularz' })
-  await userEvent.click(screen.getByRole('button', { name: 'EN: switch to English' }))
-  expect(screen.getByRole('textbox')).toHaveValue('mój własny formularz')
+  await user.clear(screen.getByRole('textbox'))
+  await user.type(screen.getByRole('textbox'), 'mój formularz')
+  await user.click(button('PL: przełącz na polski'))
+  expect(screen.getByRole('textbox')).toHaveValue('mój formularz')
 })
 
 it('switches and remembers the theme', async () => {
-  await userEvent.click(screen.getByRole('button', { name: 'Włącz czarny motyw' }))
+  await user.click(button('Włącz czarny motyw'))
   expect(document.documentElement.dataset.theme).toBe('dark')
   expect(localStorage.getItem('jyn-scopecheck.theme')).toBe('dark')
 })
 
-it('asks for more when the brief is vague', async () => {
-  await userEvent.clear(screen.getByRole('textbox'))
-  await userEvent.type(screen.getByRole('textbox'), 'chcę nowoczesną stronę')
-  expect(screen.getByText(/Nie widzę tu jeszcze konkretnej funkcji/)).toBeInTheDocument()
-  expect(screen.queryByText('Razem')).not.toBeInTheDocument()
-})
-
-it('builds a scope from the list alone', async () => {
-  const user = userEvent.setup()
-  await user.clear(screen.getByRole('textbox'))
-  const chip = screen.getByRole('button', { name: 'Eksport do pliku', hidden: true })
-  await user.click(chip)
-  expect(chip).toHaveAttribute('aria-pressed', 'true')
-  // The list is added because an export needs it.
-  expect(screen.getByRole('checkbox', { name: 'Uwzględnij: Lista danych' })).toBeChecked()
-  expect(total()).toHaveTextContent('15–48 godz.')
-})
-
-it('takes a recognised feature out of the scope and puts it back', async () => {
-  const user = userEvent.setup()
-  const chip = screen.getByRole('button', { name: 'Eksport do pliku', hidden: true })
-  await user.click(chip)
-  expect(total()).toHaveTextContent('26–80 godz.')
-  await user.click(chip)
-  expect(total()).toHaveTextContent('29–92 godz.')
-})
-
-it('counts a new app from the price on the website', async () => {
-  const user = userEvent.setup()
-  await user.click(screen.getByRole('button', { name: 'sklep B2B z płatnościami, ale bez logowania' }))
-  expect(screen.getByRole('radio', { name: 'Nowa aplikacja' })).toBeChecked()
-  expect(screen.getByRole('radio', { name: 'Strona firmowa' })).toBeDisabled()
-  expect(total()).toHaveTextContent('od 8000 zł netto')
-
-  await user.click(screen.getByRole('radio', { name: 'Rozbudowa istniejącego' }))
-  expect(total()).toHaveTextContent('od 2600 zł netto')
-})
-
-it('explains a total raised to the price list', async () => {
-  const user = userEvent.setup()
-  await user.click(screen.getByRole('radio', { name: 'Nowa aplikacja' }))
-  await user.clear(screen.getByRole('textbox'))
-  await user.type(screen.getByRole('textbox'), 'ankieta')
-  expect(total()).toHaveTextContent('od 8000 zł netto')
-  expect(total()).toHaveTextContent('taki projekt zaczyna się od 8000 zł')
+it('shows every price as net', async () => {
+  for (const name of [/Nowa aplikacja/, /Strona firmowa/, /Istniejący projekt/]) {
+    expect(radio(name).closest('label')).toHaveTextContent(/zł netto/)
+  }
 })
