@@ -1,4 +1,5 @@
 import { isFeatureId, isQuestionId } from '../core/catalog'
+import { isPickable, PROJECT_KINDS, type ProjectKind } from '../core/project'
 import type { Answer, Lang } from '../core/types'
 
 export const MAX_BRIEF = 600
@@ -11,10 +12,11 @@ export type Scope = {
   off: string[]
   /** Feature ids picked by hand. */
   added: string[]
+  kind: ProjectKind | null
 }
 
 /** The scope lives after "#", which browsers never send to a server. */
-export function toHash({ lang, brief, answers, off, added }: Scope): string {
+export function toHash({ lang, brief, answers, off, added, kind }: Scope): string {
   const params = new URLSearchParams({ lang, brief })
   const answered = (value: Answer) => Object.keys(answers).filter((id) => answers[id] === value)
   for (const [key, ids] of [
@@ -25,6 +27,7 @@ export function toHash({ lang, brief, answers, off, added }: Scope): string {
   ] as const) {
     if (ids.length) params.set(key, ids.join('~'))
   }
+  if (kind) params.set('kind', kind)
   return `#${params}`
 }
 
@@ -33,7 +36,7 @@ export function fromHash(hash: string): Scope | null {
   const params = new URLSearchParams(hash.replace(/^#/, ''))
   const brief = params.get('brief')?.slice(0, MAX_BRIEF)
   const list = (key: string) => params.get(key)?.split('~') ?? []
-  const features = (key: string) => [...new Set(list(key).filter(isFeatureId))]
+  const features = (key: string) => [...new Set(list(key).filter((id) => isFeatureId(id) && isPickable(id)))]
   const added = features('add')
   if (!brief && !added.length) return null
   const answers: Scope['answers'] = {}
@@ -46,5 +49,6 @@ export function fromHash(hash: string): Scope | null {
     answers,
     off: features('off'),
     added,
+    kind: PROJECT_KINDS.find((k) => k === params.get('kind')) ?? null,
   }
 }

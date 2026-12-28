@@ -8,7 +8,14 @@ beforeEach(() => {
   vi.stubGlobal('matchMedia', () => ({ matches: false, addEventListener() {}, removeEventListener() {} }))
   localStorage.clear()
   document.documentElement.dataset.theme = 'light'
-  useStore.setState({ lang: 'pl', brief: 'panel ról z eksportem CSV i filtrowaniem', answers: {}, off: [], added: [] })
+  useStore.setState({
+    lang: 'pl',
+    brief: 'panel ról z eksportem CSV i filtrowaniem',
+    answers: {},
+    off: [],
+    added: [],
+    kind: 'extension',
+  })
   render(<App />)
 })
 
@@ -71,4 +78,24 @@ it('takes a recognised feature out of the scope and puts it back', async () => {
   expect(total()).toHaveTextContent('26–80 godz.')
   await user.click(chip)
   expect(total()).toHaveTextContent('29–92 godz.')
+})
+
+it('counts a new app from the price on the website', async () => {
+  const user = userEvent.setup()
+  await user.click(screen.getByRole('button', { name: 'sklep B2B z płatnościami, ale bez logowania' }))
+  expect(screen.getByRole('radio', { name: 'Nowa aplikacja' })).toBeChecked()
+  expect(screen.getByRole('radio', { name: 'Strona firmowa' })).toBeDisabled()
+  expect(total()).toHaveTextContent('od 8000 zł netto')
+
+  await user.click(screen.getByRole('radio', { name: 'Rozbudowa istniejącego' }))
+  expect(total()).toHaveTextContent('od 2600 zł netto')
+})
+
+it('explains a total raised to the price list', async () => {
+  const user = userEvent.setup()
+  await user.click(screen.getByRole('radio', { name: 'Nowa aplikacja' }))
+  await user.clear(screen.getByRole('textbox'))
+  await user.type(screen.getByRole('textbox'), 'ankieta')
+  expect(total()).toHaveTextContent('od 8000 zł netto')
+  expect(total()).toHaveTextContent('taki projekt zaczyna się od 8000 zł')
 })
