@@ -41,7 +41,7 @@ it('walks from the description to the result', async () => {
   expect(feature(/^Logowanie ?Logowanie/)).not.toBeChecked()
 
   await next()
-  const question = screen.getByRole('group', { name: 'Czy dostawca płatności jest już wybrany?' })
+  const question = screen.getByRole('group', { name: 'Czy operator płatności jest już wybrany?' })
   await user.click(within(question).getByRole('button', { name: 'Nie' }))
   expect(total()).toHaveTextContent('od 9200 zł netto')
 
@@ -139,4 +139,14 @@ it('shows every price as net', async () => {
   for (const name of [/Nowa aplikacja/, /Strona firmowa/, /Istniejący projekt/]) {
     expect(radio(name).closest('label')).toHaveTextContent(/zł netto/)
   }
+})
+
+it('explains every question', async () => {
+  await user.type(screen.getByRole('textbox'), 'wyszukiwarka')
+  await next()
+  await next()
+  const question = 'Czy wyszukiwarka ma rozumieć opisy, a nie tylko nazwy?'
+  const hint = document.getElementById(button(`Wyjaśnij: ${question}`).getAttribute('popovertarget')!)
+  expect(hint).toHaveTextContent('kurtka zimowa')
+  expect(screen.getByText('Wyszukiwarka: „Tak” dodaje 32 godz.')).toBeInTheDocument()
 })
