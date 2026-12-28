@@ -1,32 +1,70 @@
 import { describe, expect, it } from 'vitest'
 import { CATALOG } from '../catalog'
 import { priceFrom } from '../estimate'
-import { estimateProject, PRICE_LIST, resolveKind, withProjectStart, type ProjectKind } from '../project'
+import { PRICE_LIST, quote, type Selection } from '../project'
 import { recognize } from '../recognize'
 
-function price(brief: string, chosen: ProjectKind | null = null, added: string[] = []) {
-  const { ids } = recognize(brief, added)
-  const kind = resolveKind(ids, chosen)
-  return { kind, from: priceFrom(estimateProject(withProjectStart(ids, kind), {}, kind)) }
-}
+const quoteFor = (brief: string, rest: Partial<Selection> = {}) =>
+  quote({ features: recognize(brief).ids, kind: null, backend: 'ready', answers: {}, ...rest })
+const from = (brief: string, rest?: Partial<Selection>) => priceFrom(quoteFor(brief, rest).total)
+const SHOP = 'sklep z płatnościami'
 
-describe('project pricing', () => {
-  it('matches the price list for the projects it names', () => {
+describe('price list', () => {
+  it('matches jyn.com.pl', () => {
     expect(PRICE_LIST).toEqual({ app: 8000, website: 3000, extension: 100 })
-    expect(price('sklep z płatnościami')).toEqual({ kind: 'app', from: 8000 })
-    expect(price('strona firmowa')).toEqual({ kind: 'website', from: 3000 })
-    expect(price('sklep z płatnościami', 'extension')).toEqual({ kind: 'extension', from: 2600 })
   })
 
-  it('never goes below the price list, whatever single feature is picked', () => {
+  it('never goes below it, whatever single feature is picked', () => {
     for (const { id } of CATALOG.filter((f) => f.group)) {
-      const { kind, from } = price('', null, [id])
-      expect(from, id).toBeGreaterThanOrEqual(PRICE_LIST[kind])
-      expect(price('', 'app', [id]).from, id).toBeGreaterThanOrEqual(PRICE_LIST.app)
+      for (const kind of ['app', 'website', 'extension', null] as const) {
+        const q = quote({ features: [id, 'base'], kind, backend: null, answers: {} })
+        expect(priceFrom(q.total), `${id} ${kind}`).toBeGreaterThanOrEqual(PRICE_LIST[q.kind])
+      }
     }
+  })
+})
+
+describe('project kind', () => {
+  it('is guessed from the features', () => {
+    expect(quoteFor(SHOP).kind).toBe('app')
+    expect(quoteFor('strona firmowa z blogiem').kind).toBe('website')
+    expect(quoteFor('audyt WCAG').kind).toBe('extension')
   })
 
   it('does not price an app as a website', () => {
-    expect(price('strona firmowa ze sklepem i płatnościami', 'website').kind).toBe('app')
+    expect(quoteFor(SHOP, { kind: 'website' }).kind).toBe('app')
+  })
+
+  it('prices a single service by the hour, without setup or groundwork', () => {
+    const q = quoteFor('audyt WCAG', { backend: null })
+    expect(q.lines.map((l) => l.id)).toEqual(['svc-a11y'])
+    expect(q.backend).toBeNull()
+    expect(q.raised).toBe(false)
+  })
+})
+
+describe('backend', () => {
+  it('costs nothing when it exists', () => {
+    expect(quoteFor(SHOP).lines.map((l) => l.id)).not.toContain('backend')
+    expect(from(SHOP)).toBe(8200)
+  })
+
+  it('is counted from the chosen features when it has to be built', () => {
+    expect(from(SHOP, { backend: 'build' })).toBe(14_400)
+    expect(from(`${SHOP} i logowaniem`, { backend: 'build' }) - from(`${SHOP} i logowaniem`)).toBe(7800)
+  })
+
+  it('adds only test data and later integration when someone else builds it', () => {
+    expect(from(SHOP, { backend: 'later' })).toBe(9800)
+  })
+
+  it('widens only the top of the range while undecided', () => {
+    const undecided = quoteFor(SHOP, { backend: null }).total
+    expect(undecided.min).toBe(quoteFor(SHOP).total.min)
+    expect(undecided.max).toBe(quoteFor(SHOP, { backend: 'build' }).total.max)
+  })
+
+  it('does not matter for a website', () => {
+    expect(quoteFor('strona firmowa z blogiem', { backend: 'build' }).backend).toBeNull()
   })
 })

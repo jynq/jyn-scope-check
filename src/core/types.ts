@@ -13,7 +13,7 @@ export type Question = {
   hours: number
 }
 
-export type Group = 'data' | 'people' | 'sales' | 'contact' | 'content'
+export type Group = 'data' | 'people' | 'sales' | 'contact' | 'content' | 'tech' | 'services'
 
 export type Feature = {
   id: string
@@ -25,6 +25,8 @@ export type Feature = {
   /** A feature this one cannot exist without. */
   needs?: string
   hours: Range
+  /** Backend work for this feature, counted only when the backend is part of the project. */
+  backend?: Range
   screens: Text[]
   edgeCases: Text[]
   questions: Question[]

@@ -76,21 +76,20 @@ describe('recognize', () => {
 })
 
 describe('estimate', () => {
-  // roles: 10-18 h, plus up to 10 h (custom roles) and 4 h (API)
   it('widens only the top while questions are open', () => {
-    expect(estimate(['roles'], {})).toEqual({ min: 10, max: 32 })
+    expect(estimate(['roles'], {})).toEqual({ min: 24, max: 72 })
     expect(openQuestions('roles', {})).toBe(2)
   })
 
   it('raises the bottom for an answer that means more work', () => {
-    expect(estimate(['roles'], { 'roles.custom': 'yes' })).toEqual({ min: 20, max: 32 })
+    expect(estimate(['roles'], { 'roles.custom': 'yes' })).toEqual({ min: 48, max: 72 })
   })
 
   it('lowers the top for an answer that simplifies the work', () => {
-    expect(estimate(['roles'], { 'roles.custom': 'no', 'roles.api': 'yes' })).toEqual({ min: 10, max: 18 })
+    expect(estimate(['roles'], { 'roles.custom': 'no', 'roles.api': 'yes' })).toEqual({ min: 24, max: 40 })
   })
 
   it('prices the bottom of the range at 100 PLN an hour', () => {
-    expect(priceFrom(estimate(ids('panel ról z eksportem CSV i filtrowaniem'), {}))).toBe(2900)
+    expect(priceFrom({ min: 82, max: 208 })).toBe(8200)
   })
 })
