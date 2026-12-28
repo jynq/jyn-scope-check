@@ -29,6 +29,16 @@ Godziny pochodzą z katalogu w `src/core/catalog.ts`. **Są przykładowe i wymag
 - Odpowiedź, która upraszcza, obniża górną.
 - Kwota „od” to dolna granica razy stawka z `src/core/estimate.ts` (100 zł netto).
 
+Ceny pochodzą z cennika na jyn.com.pl i są w `src/core/project.ts`. Przy zmianie cennika trzeba je poprawić w obu miejscach.
+
+| Rodzaj projektu        | Cena            | Kiedy                                                  |
+| ---------------------- | --------------- | ------------------------------------------------------ |
+| Nowa aplikacja         | od 8000 zł      | domyślnie; dochodzi pozycja „Start nowej aplikacji”    |
+| Strona firmowa         | od 3000 zł      | gdy zakres to strona, blog, języki, mapa lub formularz |
+| Rozbudowa istniejącego | od 100 zł/godz. | tylko gdy klient sam ją wybierze                       |
+
+Suma nigdy nie schodzi poniżej ceny z cennika.
+
 ## Jakość rozpoznawania
 
 | Język | Opisy trafione co do joty | Precyzja | Czułość |

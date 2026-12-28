@@ -22,7 +22,13 @@ export const en: Record<MessageKey, string> = {
   empty:
     'There is no specific feature here yet. Say what someone should do on the page, such as filter a list or book a slot. You can also pick features from the list.',
   disclaimer:
-    'This is a guide, not an offer. The amount is the lowest number of hours at PLN {rate} net and covers a feature added to an existing app. A new app starts from PLN 8,000 net.',
+    'This is a guide, not an offer. Net prices from the price list on jyn.com.pl: a new app from PLN {app}, a business website from PLN {website}, work on an existing project from PLN {rate} an hour.',
+  kind: 'Project type',
+  kindApp: 'New app',
+  kindWebsite: 'Business website',
+  kindExtension: 'Existing project',
+  websiteBlocked: 'The chosen features go beyond a business website, so they are counted as an app.',
+  raised: 'The items add up to less, but a project like this starts from PLN {price} net.',
   copy: 'Copy scope',
   copyLink: 'Copy link',
   contact: 'Send as an enquiry',

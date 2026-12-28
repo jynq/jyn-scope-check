@@ -20,7 +20,13 @@ export const pl = {
   empty:
     'Nie widzę tu jeszcze konkretnej funkcji. Napisz, co ktoś ma na tej stronie zrobić, np. przefiltrować listę albo zarezerwować termin. Możesz też wybrać funkcje z listy.',
   disclaimer:
-    'To orientacja, nie oferta. Kwota to dolna granica godzin razy {rate} zł netto i dotyczy funkcji dodawanej do istniejącej aplikacji. Nowa aplikacja kosztuje od 8000 zł netto.',
+    'To orientacja, nie oferta. Ceny netto według cennika na jyn.com.pl: nowa aplikacja od {app} zł, strona firmowa od {website} zł, rozbudowa istniejącego projektu od {rate} zł za godzinę.',
+  kind: 'Rodzaj projektu',
+  kindApp: 'Nowa aplikacja',
+  kindWebsite: 'Strona firmowa',
+  kindExtension: 'Rozbudowa istniejącego',
+  websiteBlocked: 'Wybrane funkcje wykraczają poza stronę firmową, więc liczę je jako aplikację.',
+  raised: 'Suma pozycji jest niższa, ale taki projekt zaczyna się od {price} zł netto.',
   copy: 'Kopiuj zakres',
   copyLink: 'Kopiuj link',
   contact: 'Wyślij jako zapytanie',
