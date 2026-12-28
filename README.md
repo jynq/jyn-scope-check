@@ -6,7 +6,20 @@ Klient wybiera rodzaj projektu, zaznacza funkcje i usługi, odpowiada na kilka p
 
 Działa w całości w przeglądarce: bez backendu, klucza API i wysyłania opisu na serwer. Interfejs jest po polsku i angielsku, w białym i czarnym motywie.
 
-Przycisk „Wyślij jako zapytanie” otwiera formularz na jyn.com.pl z wpisanym zakresem. Treść idzie w adresie po znaku `#`, więc nie trafia na serwer przed wysłaniem formularza.
+Przycisk „Przenieś do formularza” otwiera formularz na jyn.com.pl z wpisanym zakresem. Treść idzie w adresie po znaku `#`, więc nie trafia na serwer przed wysłaniem formularza.
+
+## Osadzenie w jyn.com.pl
+
+Strona otwiera aplikację w oknie przez `?embed=<adres strony>&lang=pl&theme=dark`. Aplikacja ukrywa wtedy nagłówek i rozmawia ze stroną przez `postMessage`:
+
+| Kierunek     | Wiadomość                                  | Kiedy                              |
+| ------------ | ------------------------------------------ | ---------------------------------- |
+| do strony    | `scope-check:ready`                        | aplikacja się załadowała           |
+| do strony    | `scope-check:submit` z `message` i `topic` | kliknięto „Przenieś do formularza” |
+| do strony    | `scope-check:close`                        | naciśnięto Esc                     |
+| do aplikacji | `scope-check:theme` z `theme`              | zmienił się motyw strony           |
+
+Dozwolone adresy są w `src/embed.ts`. Na innych stronach aplikacja działa jak zwykle, z nagłówkiem.
 
 ## Uruchomienie
 
