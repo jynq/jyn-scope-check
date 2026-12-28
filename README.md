@@ -2,11 +2,11 @@
 
 **Demo:** https://scope-check.jyn.com.pl/
 
-Opisujesz funkcję jednym zdaniem, a aplikacja rozbija ją na ekrany, przypadki brzegowe, pytania do API i widełki godzin. Każda odpowiedź na pytanie zmienia wynik. Funkcje można też wybrać z listy, bez pisania.
-
-Przycisk „Wyślij jako zapytanie” otwiera formularz na jyn.com.pl z wpisanym zakresem. Treść idzie w adresie po znaku `#`, więc nie trafia na serwer przed wysłaniem formularza.
+Klient wybiera rodzaj projektu, zaznacza funkcje i usługi, odpowiada na kilka pytań i dostaje zakres, widełki godzin i kwotę „od”. Może też opisać projekt własnymi słowami, a aplikacja sama rozpozna funkcje.
 
 Działa w całości w przeglądarce: bez backendu, klucza API i wysyłania opisu na serwer. Interfejs jest po polsku i angielsku, w białym i czarnym motywie.
+
+Przycisk „Wyślij jako zapytanie” otwiera formularz na jyn.com.pl z wpisanym zakresem. Treść idzie w adresie po znaku `#`, więc nie trafia na serwer przed wysłaniem formularza.
 
 ## Uruchomienie
 
@@ -22,29 +22,28 @@ npm run build   # sprawdzenie typów i build do dist/
 
 ## Jak liczone są widełki
 
-Godziny pochodzą z katalogu w `src/core/catalog.ts`. **Są przykładowe i wymagają kalibracji przed publikacją.**
+Godziny są w `src/core/catalog.ts`, a źródła i pełna tabela w [`docs/pricing.md`](docs/pricing.md).
 
 - Pytanie bez odpowiedzi podnosi tylko górną granicę.
 - Odpowiedź, która dokłada pracy, podnosi dolną.
 - Odpowiedź, która upraszcza, obniża górną.
-- Kwota „od” to dolna granica razy stawka z `src/core/estimate.ts` (100 zł netto).
+- Backend liczy się osobno, z wybranych funkcji: gotowy, dostarczony przez kogoś innego albo do zbudowania.
+- Kwota „od” to dolna granica razy 100 zł netto.
 
-Ceny pochodzą z cennika na jyn.com.pl i są w `src/core/project.ts`. Przy zmianie cennika trzeba je poprawić w obu miejscach.
+Ceny minimalne pochodzą z cennika na jyn.com.pl i są w `src/core/project.ts`. Przy zmianie cennika trzeba je poprawić w obu miejscach.
 
-| Rodzaj projektu        | Cena            | Kiedy                                                  |
-| ---------------------- | --------------- | ------------------------------------------------------ |
-| Nowa aplikacja         | od 8000 zł      | domyślnie; dochodzi pozycja „Start nowej aplikacji”    |
-| Strona firmowa         | od 3000 zł      | gdy zakres to strona, blog, języki, mapa lub formularz |
-| Rozbudowa istniejącego | od 100 zł/godz. | tylko gdy klient sam ją wybierze                       |
-
-Suma nigdy nie schodzi poniżej ceny z cennika.
+| Rodzaj projektu    | Cena            | Kiedy                                                                 |
+| ------------------ | --------------- | --------------------------------------------------------------------- |
+| Nowa aplikacja     | od 8000 zł      | domyślnie                                                             |
+| Strona firmowa     | od 3000 zł      | rozpoznana z opisu albo wybrana; funkcje aplikacji są wtedy odkładane |
+| Istniejący projekt | od 100 zł/godz. | wybrany albo gdy zakres to same usługi, np. audyt                     |
 
 ## Jakość rozpoznawania
 
 | Język | Opisy trafione co do joty | Precyzja | Czułość |
 | ----- | ------------------------- | -------- | ------- |
 | PL    | 20 z 23                   | 1,00     | 0,91    |
-| EN    | 20 z 23                   | 1,00     | 0,89    |
+| EN    | 20 z 23                   | 1,00     | 0,90    |
 
 Wzorce były poprawiane na tych samych opisach, więc na nowych tekstach wynik będzie niższy. Nietrafione opisy zostały w zestawie celowo, np. „każdy szef widzi tylko swój dział” (role bez słowa „rola”). Takich zdań słowa kluczowe nie rozpoznają i to jest punkt odniesienia dla trybu AI.
 
