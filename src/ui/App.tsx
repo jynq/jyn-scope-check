@@ -9,7 +9,7 @@ import { QuestionsStep } from './steps/QuestionsStep'
 import { ResultStep } from './steps/ResultStep'
 import { STEPS } from './stepList'
 import { Steps } from './Steps'
-import { openedFromLink, syncHash } from './store'
+import { isTouched, openedFromLink, syncHash, useStore } from './store'
 import { useScope } from './useScope'
 import { useT } from './useT'
 
@@ -17,6 +17,8 @@ export function App() {
   const { lang, t } = useT()
   const scope = useScope()
   const [step, setStep] = useState(openedFromLink ? STEPS.length - 1 : 0)
+  const touched = useStore(isTouched)
+  const [cleared, setCleared] = useState<{ step: number; undo: () => void } | null>(null)
   const heading = useRef<HTMLHeadingElement>(null)
   const ready = scope.features.some(isPickable)
   const current = ready ? step : Math.min(step, 1)
@@ -33,6 +35,20 @@ export function App() {
     requestAnimationFrame(() => heading.current?.focus({ preventScroll: true }))
   }
 
+  const startOver = () => {
+    const { lang: _, ...before } = useStore.getState()
+    setCleared({ step: current, undo: () => useStore.setState(before) })
+    before.clear()
+    go(0)
+  }
+
+  const undo = () => {
+    if (!cleared) return
+    cleared.undo()
+    setCleared(null)
+    go(cleared.step)
+  }
+
   const { title, key } = STEPS[current]
   return (
     <div className="app">
@@ -40,9 +56,24 @@ export function App() {
       <main>
         <Steps current={current} ready={ready} onSelect={go} />
         <section className="panel">
-          <h1 ref={heading} tabIndex={-1}>
-            {t(title)}
-          </h1>
+          <div className="panel-head">
+            <h1 ref={heading} tabIndex={-1}>
+              {t(title)}
+            </h1>
+            {touched && (
+              <button type="button" className="link" onClick={startOver}>
+                {t('startOver')}
+              </button>
+            )}
+          </div>
+          {cleared && !touched && (
+            <p className="notice" role="status">
+              {t('cleared')}{' '}
+              <button type="button" className="link" onClick={undo}>
+                {t('undo')}
+              </button>
+            </p>
+          )}
           {key === 'project' && <ProjectStep scope={scope} />}
           {key === 'features' && <FeaturesStep scope={scope} />}
           {key === 'questions' && <QuestionsStep scope={scope} />}
