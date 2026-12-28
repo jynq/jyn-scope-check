@@ -3,11 +3,13 @@ import { feature } from '../core/catalog'
 import { fitsWebsite, isPickable, type Backend, type ProjectKind } from '../core/project'
 import { recognize } from '../core/recognize'
 import type { Answer, Lang } from '../core/types'
+import { embed } from '../embed'
 import { EXAMPLES } from '../i18n'
 import { fromHash, toHash, type Scope } from '../share/link'
 import { load, save } from './storage'
 
 function detectLang(): Lang {
+  if (embed) return embed.lang
   const saved = load('lang')
   if (saved === 'pl' || saved === 'en') return saved
   return navigator.language.toLowerCase().startsWith('pl') ? 'pl' : 'en'
@@ -96,7 +98,7 @@ export function syncHash(): () => void {
     clearTimeout(timer)
     // Browsers limit how often the address may change, so typing waits for a pause.
     timer = setTimeout(
-      () => history.replaceState(null, '', s.brief || s.added.length ? toHash(s) : location.pathname),
+      () => history.replaceState(null, '', s.brief || s.added.length ? toHash(s) : location.pathname + location.search),
       300,
     )
   })

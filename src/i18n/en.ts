@@ -82,8 +82,8 @@ export const en: Record<MessageKey, string> = {
   disclaimer:
     'A guide, not an offer. Prices are net, from the price list on jyn.com.pl. 23% VAT is added on the invoice.',
   pickFirst: 'Pick a feature or service',
-  contact: 'Send as an enquiry',
-  contactHint: 'Opens the form on jyn.com.pl with this scope filled in. Nothing is sent until you press send.',
+  contact: 'Add to the contact form',
+  contactHint: 'The scope goes into the message. You send it yourself from the contact form.',
   copy: 'Copy scope',
   copyLink: 'Copy link',
   copied: 'Copied',

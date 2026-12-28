@@ -46,7 +46,7 @@ it('walks from the description to the result', async () => {
   expect(total()).toHaveTextContent('od 9200 zł netto')
 
   await next()
-  expect(screen.getByRole('link', { name: 'Wyślij jako zapytanie' })).toHaveAttribute(
+  expect(screen.getByRole('link', { name: 'Przenieś do formularza' })).toHaveAttribute(
     'href',
     expect.stringContaining('https://jyn.com.pl/#message='),
   )

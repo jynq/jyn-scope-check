@@ -1,6 +1,7 @@
 import { useEffect, useState } from 'react'
 import type { Quote } from '../core/project'
-import { contactUrl } from '../share/contact'
+import { embed, tellParent } from '../embed'
+import { contactUrl, toEnquiry } from '../share/contact'
 import { toHash } from '../share/link'
 import { toMarkdown } from '../share/markdown'
 import { useStore } from './store'
@@ -30,9 +31,19 @@ export function Actions({ quote }: { quote: Quote }) {
 
   return (
     <div className="actions">
-      <a className="button primary" href={contactUrl(scope, quote, APP_URL)} target="_blank" rel="noopener">
-        {t('contact')}
-      </a>
+      {embed ? (
+        <button
+          type="button"
+          className="button primary"
+          onClick={() => tellParent({ type: 'scope-check:submit', ...toEnquiry(scope, quote, APP_URL) })}
+        >
+          {t('contact')}
+        </button>
+      ) : (
+        <a className="button primary" href={contactUrl(scope, quote, APP_URL)} target="_blank" rel="noopener">
+          {t('contact')}
+        </a>
+      )}
       <button type="button" className="button" onClick={() => copy(toMarkdown(scope, quote))}>
         {t('copy')}
       </button>
