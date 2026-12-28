@@ -63,7 +63,7 @@ describe('contact link', () => {
     const message = read(url).get('message')!
     expect(message).toContain(scope.brief)
     expect(message).toContain('Rodzaj projektu: Istniejący projekt')
-    expect(message).toContain('Kto zrobi backend? Potrzebuję backendu')
+    expect(message).toContain('Kto zrobi backend? Potrzebuję prostego backendu (Usługa eksperymentalna)')
     expect(message).toMatch(/108–164 godz\., od 10\s800 zł netto/)
     expect(message).toContain('- Czy klient może tworzyć własne role? Tak')
     expect(fromHash(new URL(message.split(' ').at(-1)!).hash)).toEqual(scope)

@@ -20,6 +20,8 @@ const MIN_HOURS: Record<ProjectKind, number> = {
   extension: 0,
 }
 
+const SIMPLE_BACKEND_MAX_HOURS = 16
+
 const WAITING_FOR_BACKEND: Range = { min: 16, max: 32 }
 
 const WEBSITE_FEATURES = new Set([
@@ -58,6 +60,8 @@ export type Quote = {
   lines: Line[]
   total: Range
   raised: boolean
+  /** Features too demanding for the simple backend on offer. Filled only when the backend is to be built. */
+  beyondSimpleBackend: string[]
 }
 
 export function resolveKind(features: readonly string[], chosen: ProjectKind | null): ProjectKind {
@@ -102,5 +106,9 @@ export function quote({ features, kind: chosen, backend, answers }: Selection): 
     lines,
     total: { min: Math.max(sum.min, floor), max: Math.max(sum.max, floor) },
     raised: sum.min < floor,
+    beyondSimpleBackend:
+      needsBackend && backend === 'build'
+        ? picked.filter((id) => (feature(id).backend?.min ?? 0) > SIMPLE_BACKEND_MAX_HOURS)
+        : [],
   }
 }

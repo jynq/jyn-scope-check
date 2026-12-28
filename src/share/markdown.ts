@@ -20,7 +20,7 @@ export function toMarkdown({ lang, brief, answers }: Scope, { kind, backend, lin
   return [
     `# ${t(KIND_LABELS[kind])}`,
     brief.trim(),
-    `**${t('hours', total)}**, ${t('priceNet', { price: formatPrice(lang, priceFrom(total)) })}`,
+    `**${t('hours', total)}**, ${t('price', { price: formatPrice(lang, priceFrom(total)) })}`,
     backend && `${t('backend')} ${t(BACKEND_LABELS[backend])}`,
     lines.map(({ id, range }) => `- ${feature(id).name[lang]}: ${t('hours', range)}`).join('\n'),
     `## ${t('screens')}\n\n${tasks(features.flatMap((f) => f.screens))}`,

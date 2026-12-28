@@ -2,6 +2,7 @@ import { feature } from '../../core/catalog'
 import { BACKENDS, fitsWebsite, isPickable, PRICE_LIST, PROJECT_KINDS } from '../../core/project'
 import { BACKEND_LABELS, EXAMPLES, formatPrice, KIND_LABELS } from '../../i18n'
 import { MAX_BRIEF } from '../../share/link'
+import { BackendNotice } from '../BackendNotice'
 import { Chip, Chips } from '../Chips'
 import { Choice } from '../Choice'
 import { useStore } from '../store'
@@ -75,6 +76,7 @@ export function ProjectStep({ scope: { recognition, features, quote } }: { scope
       )}
 
       {quote.kind !== 'website' && <BackendChoice />}
+      {quote.backend === 'build' && <BackendNotice quote={quote} />}
     </>
   )
 }
@@ -94,6 +96,7 @@ function BackendChoice() {
         value,
         label: t(BACKEND_LABELS[value]),
         text: t(`${BACKEND_LABELS[value]}Text`),
+        note: value === 'build' ? t('experimental') : undefined,
       }))}
     />
   )

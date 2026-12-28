@@ -54,6 +54,12 @@ describe('backend', () => {
     expect(from(`${SHOP} i logowaniem`, { backend: 'build' }) - from(`${SHOP} i logowaniem`)).toBe(7800)
   })
 
+  it('flags features beyond a simple backend only when it is to be built', () => {
+    expect(quoteFor(`${SHOP} i formularzem`, { backend: 'build' }).beyondSimpleBackend).toEqual(['payments'])
+    expect(quoteFor(SHOP, { backend: 'later' }).beyondSimpleBackend).toEqual([])
+    expect(quoteFor('ankieta', { backend: 'build' }).beyondSimpleBackend).toEqual([])
+  })
+
   it('adds only test data and later integration when someone else builds it', () => {
     expect(from(SHOP, { backend: 'later' })).toBe(9800)
   })
