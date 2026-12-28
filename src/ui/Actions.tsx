@@ -1,13 +1,14 @@
 import { useEffect, useState } from 'react'
-import { HOURLY_RATE } from '../core/estimate'
+import { PRICE_LIST, type ProjectKind } from '../core/project'
+import { formatPrice } from '../i18n'
 import { contactUrl } from '../share/contact'
 import { toHash } from '../share/link'
 import { toMarkdown } from '../share/markdown'
 import { useStore } from './store'
 import { useT } from './useT'
 
-export function Actions({ ids }: { ids: string[] }) {
-  const { t } = useT()
+export function Actions({ ids, kind }: { ids: string[]; kind: ProjectKind }) {
+  const { lang, t } = useT()
   const scope = useStore()
   const [message, setMessage] = useState<'copied' | 'copyFailed' | null>(null)
 
@@ -29,10 +30,10 @@ export function Actions({ ids }: { ids: string[] }) {
 
   return (
     <div className="actions">
-      <a className="primary" href={contactUrl(scope, ids, appUrl)} target="_blank" rel="noopener">
+      <a className="primary" href={contactUrl(scope, ids, kind, appUrl)} target="_blank" rel="noopener">
         {t('contact')}
       </a>
-      <button type="button" onClick={() => copy(toMarkdown(scope, ids))}>
+      <button type="button" onClick={() => copy(toMarkdown(scope, ids, kind))}>
         {t('copy')}
       </button>
       <button type="button" onClick={() => copy(`${appUrl}${toHash(scope)}`)}>
@@ -40,7 +41,13 @@ export function Actions({ ids }: { ids: string[] }) {
       </button>
       <p role="status">{message && t(message)}</p>
       <p className="muted">{t('contactHint')}</p>
-      <p className="muted">{t('disclaimer', { rate: HOURLY_RATE })}</p>
+      <p className="muted">
+        {t('disclaimer', {
+          app: formatPrice(lang, PRICE_LIST.app),
+          website: formatPrice(lang, PRICE_LIST.website),
+          rate: PRICE_LIST.extension,
+        })}
+      </p>
     </div>
   )
 }

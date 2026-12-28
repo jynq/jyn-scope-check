@@ -1,8 +1,15 @@
+import type { ProjectKind } from '../core/project'
 import type { Lang } from '../core/types'
 import { en } from './en'
 import { pl, type MessageKey } from './pl'
 
 const DICTIONARIES: Record<Lang, Record<MessageKey, string>> = { pl, en }
+
+export const KIND_LABELS: Record<ProjectKind, MessageKey> = {
+  app: 'kindApp',
+  website: 'kindWebsite',
+  extension: 'kindExtension',
+}
 
 export type Vars = Record<string, string | number>
 

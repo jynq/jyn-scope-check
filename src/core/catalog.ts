@@ -442,6 +442,28 @@ export const CATALOG: readonly Feature[] = [
     ],
   },
   {
+    id: 'new-app',
+    name: { pl: 'Start nowej aplikacji', en: 'New application setup' },
+    pattern: null,
+    hours: { min: 54, max: 82 },
+    screens: [
+      { pl: 'Układ strony i nawigacja', en: 'Page layout and navigation' },
+      { pl: 'Strona 404', en: '404 page' },
+    ],
+    edgeCases: [
+      { pl: 'Błąd po wdrożeniu i powrót do poprzedniej wersji', en: 'A faulty release and rolling back' },
+      { pl: 'Stara wersja otwarta w karcie po wdrożeniu', en: 'An old version left open in a tab after a release' },
+    ],
+    questions: [
+      {
+        id: 'new-app.design',
+        text: { pl: 'Czy projekt graficzny jest gotowy?', en: 'Is the visual design ready?' },
+        addsWhen: 'no',
+        hours: 16,
+      },
+    ],
+  },
+  {
     id: 'base',
     name: { pl: 'Podstawy', en: 'Groundwork' },
     pattern: null,
@@ -464,6 +486,7 @@ export const CATALOG: readonly Feature[] = [
 
 /** Always part of a scope once anything else is recognised. */
 export const BASE_ID = 'base'
+export const NEW_APP_ID = 'new-app'
 
 const byId = new Map(CATALOG.map((f) => [f.id, f]))
 
