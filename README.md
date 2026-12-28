@@ -27,7 +27,7 @@ Godziny są w `src/core/catalog.ts`, a źródła i pełna tabela w [`docs/pricin
 - Pytanie bez odpowiedzi podnosi tylko górną granicę.
 - Odpowiedź, która dokłada pracy, podnosi dolną.
 - Odpowiedź, która upraszcza, obniża górną.
-- Backend liczy się osobno, z wybranych funkcji: gotowy, dostarczony przez kogoś innego albo do zbudowania.
+- Backend liczy się osobno, z wybranych funkcji: gotowy, dostarczony przez kogoś innego albo prosty, do zbudowania (usługa eksperymentalna).
 - Kwota „od” to dolna granica razy 100 zł netto.
 
 Ceny minimalne pochodzą z cennika na jyn.com.pl i są w `src/core/project.ts`. Przy zmianie cennika trzeba je poprawić w obu miejscach.

@@ -20,10 +20,12 @@ Agency figures were treated as an upper bound, because they include project mana
 | -------------------------- | --------------------------------------------------------------------------------------- |
 | It already exists          | 0                                                                                       |
 | Someone else will build it | 16–32: test data, API agreements, later integration                                     |
-| I need one                 | 24–40 for the database, environment and backups, plus the backend hours of each feature |
+| I need a simple one        | 24–40 for the database, environment and backups, plus the backend hours of each feature |
 | Not decided                | raises only the top of the range                                                        |
 
 A business website has no backend cost.
+
+Building the backend is an experimental service: a simple database and API, made with the help of AI. A feature that needs more than 16 backend hours is flagged as beyond a simple backend, and has to be confirmed before starting.
 
 ## Every new app and website
 

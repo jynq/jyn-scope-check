@@ -4,6 +4,7 @@ import { isPickable, PRICE_LIST, type Line } from '../../core/project'
 import type { Text } from '../../core/types'
 import { formatPrice, KIND_LABELS } from '../../i18n'
 import { Actions } from '../Actions'
+import { BackendNotice } from '../BackendNotice'
 import { useStore } from '../store'
 import type { ScopeView } from '../useScope'
 import { useT } from '../useT'
@@ -11,21 +12,21 @@ import { useT } from '../useT'
 export function ResultStep({ scope: { quote } }: { scope: ScopeView }) {
   const { lang, t } = useT()
   const answers = useStore((s) => s.answers)
-  const { kind, backend, lines, total, raised } = quote
+  const { kind, lines, total, raised } = quote
   const open = lines.reduce((sum, { id }) => sum + openQuestions(id, answers), 0)
 
   return (
     <>
       <div className="summary">
         <p>{t(KIND_LABELS[kind])}</p>
-        <strong>{t('priceNet', { price: formatPrice(lang, priceFrom(total)) })}</strong>
+        <strong>{t('price', { price: formatPrice(lang, priceFrom(total)) })}</strong>
         <p>
           {t('hours', total)}
           {open > 0 && `, ${t('open', { count: open })}`}
         </p>
       </div>
       {raised && <p className="notice">{t('raised', { price: formatPrice(lang, PRICE_LIST[kind]) })}</p>}
-      {(backend === 'unknown' || backend === 'later') && <p className="notice">{t('backendNotIncluded')}</p>}
+      <BackendNotice quote={quote} />
       <ul className="lines">
         {lines.map((line) => (
           <LineDetails key={line.id} line={line} />

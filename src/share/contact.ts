@@ -14,9 +14,10 @@ export function toMessage(scope: Scope, { kind, backend, lines, total }: Quote, 
   return [
     brief.trim(),
     `${translate(lang, 'kind')}: ${translate(lang, KIND_LABELS[kind])}`,
-    backend && `${translate(lang, 'backend')} ${translate(lang, BACKEND_LABELS[backend])}`,
+    backend &&
+      `${translate(lang, 'backend')} ${translate(lang, BACKEND_LABELS[backend])}${backend === 'build' ? ` (${translate(lang, 'experimental')})` : ''}`,
     `${translate(lang, 'scope')}: ${features.map((f) => f.name[lang]).join(', ')}`,
-    `${translate(lang, 'hours', total)}, ${translate(lang, 'priceNet', { price: formatPrice(lang, priceFrom(total)) })}`,
+    `${translate(lang, 'hours', total)}, ${translate(lang, 'price', { price: formatPrice(lang, priceFrom(total)) })}`,
     answered.map((q) => `- ${q.text[lang]} ${translate(lang, answers[q.id])}`).join('\n'),
     `${translate(lang, 'fullScope')}: ${appUrl}${toHash(scope)}`,
   ]

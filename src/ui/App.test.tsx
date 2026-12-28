@@ -34,7 +34,7 @@ const next = () => user.click(button('Dalej'))
 it('walks from the description to the result', async () => {
   await example()
   await user.click(radio(/Już jest/))
-  expect(total()).toHaveTextContent('od 8200 zł')
+  expect(total()).toHaveTextContent('od 8200 zł netto')
 
   await next()
   expect(feature(/^Płatności/)).toBeChecked()
@@ -43,7 +43,7 @@ it('walks from the description to the result', async () => {
   await next()
   const question = screen.getByRole('group', { name: 'Czy dostawca płatności jest już wybrany?' })
   await user.click(within(question).getByRole('button', { name: 'Nie' }))
-  expect(total()).toHaveTextContent('od 9200 zł')
+  expect(total()).toHaveTextContent('od 9200 zł netto')
 
   await next()
   expect(screen.getByRole('link', { name: 'Wyślij jako zapytanie' })).toHaveAttribute(
@@ -52,10 +52,11 @@ it('walks from the description to the result', async () => {
   )
 })
 
-it('counts building the backend', async () => {
+it('offers a simple backend as experimental and flags features beyond it', async () => {
   await example()
-  await user.click(radio(/Potrzebuję backendu/))
-  expect(total()).toHaveTextContent('od 14 400 zł')
+  await user.click(radio(/Potrzebuję prostego backendu.*Usługa eksperymentalna/))
+  expect(total()).toHaveTextContent('od 14 400 zł netto')
+  expect(screen.getByText(/^Te funkcje wykraczają poza prosty backend/)).toHaveTextContent('backend: Płatności.')
 })
 
 it('does not let anyone reach the result without features', async () => {
@@ -71,13 +72,13 @@ it('always lets the visitor choose a business website and undo it', async () => 
   await user.click(radio(/Już jest/))
   await user.click(radio(/Strona firmowa/))
   expect(radio(/Strona firmowa/)).toBeChecked()
-  expect(total()).toHaveTextContent('od 3000 zł')
+  expect(total()).toHaveTextContent('od 3000 zł netto')
   expect(screen.getByText(/^Odłożone/)).toHaveTextContent('Lista danych, Płatności')
   expect(screen.queryByText('Kto zrobi backend?')).not.toBeInTheDocument()
 
   await user.click(button('Przywróć i policz jako aplikację'))
   expect(radio(/Nowa aplikacja/)).toBeChecked()
-  expect(total()).toHaveTextContent('od 8200 zł')
+  expect(total()).toHaveTextContent('od 8200 zł netto')
   await next()
   expect(feature(/^Płatności/)).toBeChecked()
 })
@@ -132,4 +133,10 @@ it('switches and remembers the theme', async () => {
   await user.click(button('Włącz czarny motyw'))
   expect(document.documentElement.dataset.theme).toBe('dark')
   expect(localStorage.getItem('jyn-scopecheck.theme')).toBe('dark')
+})
+
+it('shows every price as net', async () => {
+  for (const name of [/Nowa aplikacja/, /Strona firmowa/, /Istniejący projekt/]) {
+    expect(radio(name).closest('label')).toHaveTextContent(/zł netto/)
+  }
 })
