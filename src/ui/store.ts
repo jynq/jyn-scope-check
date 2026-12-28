@@ -34,6 +34,7 @@ type Store = Scope & {
   answer: (questionId: string, value: Answer) => void
   toggle: (featureId: string) => void
   open: (scope: Scope) => void
+  clear: () => void
 }
 
 const without = (list: readonly string[], remove: readonly string[]) => list.filter((id) => !remove.includes(id))
@@ -89,7 +90,11 @@ export const useStore = create<Store>((set) => ({
       return { added: [...s.added, id], off: without(s.off, back), aside: without(s.aside, back) }
     }),
   open: (scope) => set({ ...scope, aside: [], autoLanding: false }),
+  clear: () => set({ ...EMPTY, aside: [], autoLanding: false }),
 }))
+
+export const isTouched = (s: Store) =>
+  [s.brief, s.kind, s.backend, s.added.length, s.off.length, Object.keys(s.answers).length].some(Boolean)
 
 /** Keeps the address in step with the scope, so a reload or a copied address brings it back. */
 export function syncHash(): () => void {
