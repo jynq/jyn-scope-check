@@ -9,6 +9,7 @@ const TITLES: Record<(typeof GROUPS)[number], MessageKey> = {
   sales: 'sales',
   contact: 'contactGroup',
   content: 'content',
+  tech: 'tech',
 }
 
 /** `inScope` holds the ids that count towards the total, whether typed or picked. */

@@ -41,6 +41,7 @@ export const en: Record<MessageKey, string> = {
   sales: 'Sales and booking',
   contactGroup: 'Contact and messages',
   content: 'Page content',
+  tech: 'Technical',
   copied: 'Copied',
   copyFailed: 'The browser blocked copying',
   toLight: 'Use the white theme',

@@ -13,7 +13,7 @@ export type Question = {
   hours: number
 }
 
-export type Group = 'data' | 'people' | 'sales' | 'contact' | 'content'
+export type Group = 'data' | 'people' | 'sales' | 'contact' | 'content' | 'tech'
 
 export type Feature = {
   id: string

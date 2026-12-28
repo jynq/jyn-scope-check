@@ -39,6 +39,7 @@ export const pl = {
   sales: 'Sprzedaż i terminy',
   contactGroup: 'Kontakt i komunikacja',
   content: 'Treść strony',
+  tech: 'Technika',
   copied: 'Skopiowano',
   copyFailed: 'Przeglądarka zablokowała kopiowanie',
   toLight: 'Włącz biały motyw',

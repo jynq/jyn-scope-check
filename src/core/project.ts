@@ -17,7 +17,18 @@ const MIN_HOURS: Record<ProjectKind, number> = {
   extension: 0,
 }
 
-const WEBSITE_FEATURES = new Set(['landing', 'cms', 'languages', 'map', 'form', 'base'])
+const WEBSITE_FEATURES = new Set([
+  'landing',
+  'cms',
+  'languages',
+  'map',
+  'form',
+  'gallery',
+  'newsletter',
+  'reviews',
+  'analytics',
+  'base',
+])
 
 export const fitsWebsite = (ids: readonly string[]) => ids.every((id) => WEBSITE_FEATURES.has(id))
 

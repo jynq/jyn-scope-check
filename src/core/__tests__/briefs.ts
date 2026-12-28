@@ -51,7 +51,7 @@ export const EN: Brief[] = [
   { text: 'let customers pick a time slot', expect: ['booking'] },
   { text: 'managers see everything, staff see only their own records', expect: ['roles', 'table'] },
   { text: 'live updates on order status', expect: ['live'] },
-  { text: 'drag and drop photos into a gallery', expect: ['upload'] },
+  { text: 'drag and drop photos into a gallery', expect: ['upload', 'gallery'] },
   { text: 'company website with a blog and translations', expect: ['landing', 'cms', 'languages'] },
   { text: 'store locator on a map', expect: ['map', 'table'] },
   { text: 'AI assistant that drafts replies', expect: ['ai'] },

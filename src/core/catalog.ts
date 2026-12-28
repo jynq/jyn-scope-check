@@ -1,7 +1,7 @@
 import type { Feature, Group } from './types'
 
 /** Order of the groups in the picker. */
-export const GROUPS = ['data', 'people', 'sales', 'contact', 'content'] as const satisfies Group[]
+export const GROUPS = ['data', 'people', 'sales', 'contact', 'content', 'tech'] as const satisfies Group[]
 
 /**
  * Hours are SAMPLE values, to be calibrated against finished projects.
@@ -438,6 +438,282 @@ export const CATALOG: readonly Feature[] = [
         text: { pl: 'Czy dostawca modelu jest już wybrany?', en: 'Is the model provider already chosen?' },
         addsWhen: 'no',
         hours: 6,
+      },
+    ],
+  },
+  {
+    id: 'import',
+    name: { pl: 'Import danych', en: 'Data import' },
+    group: 'data',
+    pattern: /\b(?:import\w*)/g,
+    needs: 'table',
+    hours: { min: 5, max: 10 },
+    screens: [{ pl: 'Wgranie pliku i dopasowanie kolumn', en: 'File upload and column mapping' }],
+    edgeCases: [
+      { pl: 'Połowa wierszy ma błędy', en: 'Half of the rows have errors' },
+      { pl: 'Ten sam plik wgrany dwa razy', en: 'The same file imported twice' },
+    ],
+    questions: [
+      {
+        id: 'import.format',
+        text: { pl: 'Czy format pliku jest stały?', en: 'Is the file format fixed?' },
+        addsWhen: 'no',
+        hours: 6,
+      },
+    ],
+  },
+  {
+    id: 'kanban',
+    name: { pl: 'Tablica zadań', en: 'Task board' },
+    group: 'data',
+    pattern: /\b(?:kanban\w*|tablic\w* zadan|task board\b)/g,
+    hours: { min: 10, max: 18 },
+    screens: [
+      { pl: 'Tablica z kolumnami', en: 'Board with columns' },
+      { pl: 'Karta zadania', en: 'Task card' },
+    ],
+    edgeCases: [
+      { pl: 'Dwie osoby przesuwają tę samą kartę', en: 'Two people move the same card' },
+      { pl: 'Przenoszenie bez myszki', en: 'Moving cards without a mouse' },
+    ],
+    questions: [
+      {
+        id: 'kanban.columns',
+        text: { pl: 'Czy użytkownik sam tworzy kolumny?', en: 'Can users create their own columns?' },
+        addsWhen: 'yes',
+        hours: 5,
+      },
+    ],
+  },
+  {
+    id: 'audit',
+    name: { pl: 'Historia zmian', en: 'Change history' },
+    group: 'data',
+    pattern: /\b(?:histori\w* zmian|audit\w*|dziennik\w* zdarzen|activity log\b)/g,
+    hours: { min: 5, max: 10 },
+    screens: [{ pl: 'Lista zmian z autorem i datą', en: 'List of changes with author and date' }],
+    edgeCases: [{ pl: 'Zmiana zrobiona przez usunięte konto', en: 'A change made by a deleted account' }],
+    questions: [
+      {
+        id: 'audit.restore',
+        text: { pl: 'Czy ma przywracać poprzednią wersję?', en: 'Should it restore earlier versions?' },
+        addsWhen: 'yes',
+        hours: 8,
+      },
+    ],
+  },
+  {
+    id: 'twofa',
+    name: { pl: 'Logowanie dwuetapowe', en: 'Two-step sign-in' },
+    group: 'people',
+    pattern: /\b(?:2fa\b|mfa\b|dwuetapow\w*|dwuskladnik\w*|two-(factor|step)\b)/g,
+    needs: 'login',
+    hours: { min: 4, max: 8 },
+    screens: [{ pl: 'Włączenie i wpisanie kodu', en: 'Set-up and code entry' }],
+    edgeCases: [{ pl: 'Zgubiony telefon', en: 'Lost phone' }],
+    questions: [
+      {
+        id: 'twofa.sms',
+        text: { pl: 'Czy kody mają przychodzić SMS-em?', en: 'Should codes arrive by SMS?' },
+        addsWhen: 'yes',
+        hours: 4,
+      },
+    ],
+  },
+  {
+    id: 'teams',
+    name: { pl: 'Zespoły i zaproszenia', en: 'Teams and invitations' },
+    group: 'people',
+    pattern: /\b(?:zaprosz\w*|zarzadz\w* zespol\w*|invitations?\b|team (management|members)\b)/g,
+    hours: { min: 7, max: 13 },
+    screens: [
+      { pl: 'Lista członków', en: 'Member list' },
+      { pl: 'Zaproszenie e-mailem', en: 'Email invitation' },
+    ],
+    edgeCases: [
+      { pl: 'Zaproszenie wygasło', en: 'The invitation has expired' },
+      { pl: 'Ostatni właściciel opuszcza zespół', en: 'The last owner leaves the team' },
+    ],
+    questions: [
+      {
+        id: 'teams.many',
+        text: { pl: 'Czy jedna osoba może być w kilku zespołach?', en: 'Can one person belong to several teams?' },
+        addsWhen: 'yes',
+        hours: 6,
+      },
+    ],
+  },
+  {
+    id: 'subscriptions',
+    name: { pl: 'Abonamenty', en: 'Subscriptions' },
+    group: 'sales',
+    pattern: /\b(?:abonament\w*|subskrypcj\w*|subscriptions?\b)/g,
+    hours: { min: 12, max: 22 },
+    screens: [
+      { pl: 'Wybór planu', en: 'Plan selection' },
+      { pl: 'Zmiana i rezygnacja', en: 'Change and cancel' },
+    ],
+    edgeCases: [
+      { pl: 'Nieudane odnowienie płatności', en: 'A failed renewal' },
+      { pl: 'Zmiana planu w środku okresu', en: 'Changing plan mid-period' },
+    ],
+    questions: [
+      {
+        id: 'subscriptions.trial',
+        text: { pl: 'Czy ma być okres próbny?', en: 'Is there a trial period?' },
+        addsWhen: 'yes',
+        hours: 4,
+      },
+    ],
+  },
+  {
+    id: 'invoices',
+    name: { pl: 'Faktury i PDF', en: 'Invoices and PDF' },
+    group: 'sales',
+    pattern: /\b(?:fakturowan\w*|wystawi\w* faktur\w*|invoicing\b|pdf\b)/g,
+    hours: { min: 6, max: 12 },
+    screens: [
+      { pl: 'Lista faktur', en: 'Invoice list' },
+      { pl: 'Podgląd i pobranie PDF', en: 'PDF preview and download' },
+    ],
+    edgeCases: [{ pl: 'Korekta wystawionej faktury', en: 'Correcting an issued invoice' }],
+    questions: [
+      {
+        id: 'invoices.ksef',
+        text: { pl: 'Czy potrzebna jest integracja z KSeF?', en: 'Is KSeF integration needed?' },
+        addsWhen: 'yes',
+        hours: 12,
+      },
+    ],
+  },
+  {
+    id: 'coupons',
+    name: { pl: 'Kody rabatowe', en: 'Discount codes' },
+    group: 'sales',
+    pattern: /\b(?:rabat\w*|kupon\w*|coupons?\b|discount\w*)/g,
+    hours: { min: 4, max: 8 },
+    screens: [{ pl: 'Pole kodu w koszyku', en: 'Code field in the cart' }],
+    edgeCases: [{ pl: 'Kod wygasł w trakcie zakupu', en: 'The code expires during checkout' }],
+    questions: [
+      {
+        id: 'coupons.stack',
+        text: { pl: 'Czy kody można łączyć?', en: 'Can codes be combined?' },
+        addsWhen: 'yes',
+        hours: 4,
+      },
+    ],
+  },
+  {
+    id: 'reviews',
+    name: { pl: 'Opinie i oceny', en: 'Reviews and ratings' },
+    group: 'contact',
+    pattern: /\b(?:opini\w*|recenzj\w*|reviews?\b|ratings?\b)/g,
+    hours: { min: 5, max: 10 },
+    screens: [
+      { pl: 'Lista opinii ze średnią', en: 'Review list with the average' },
+      { pl: 'Dodanie opinii', en: 'Add a review' },
+    ],
+    edgeCases: [{ pl: 'Spam i obraźliwe treści', en: 'Spam and abusive content' }],
+    questions: [
+      {
+        id: 'reviews.moderation',
+        text: { pl: 'Czy opinie mają czekać na akceptację?', en: 'Should reviews wait for approval?' },
+        addsWhen: 'yes',
+        hours: 4,
+      },
+    ],
+  },
+  {
+    id: 'newsletter',
+    name: { pl: 'Newsletter', en: 'Newsletter' },
+    group: 'contact',
+    pattern: /\b(?:newsletter\w*)/g,
+    hours: { min: 2, max: 5 },
+    screens: [{ pl: 'Zapis z potwierdzeniem', en: 'Sign-up with confirmation' }],
+    edgeCases: [{ pl: 'Ponowny zapis tego samego adresu', en: 'The same address signs up again' }],
+    questions: [
+      {
+        id: 'newsletter.tool',
+        text: { pl: 'Czy narzędzie do wysyłki jest wybrane?', en: 'Is the mailing tool chosen?' },
+        addsWhen: 'no',
+        hours: 3,
+      },
+    ],
+  },
+  {
+    id: 'gallery',
+    name: { pl: 'Galeria zdjęć', en: 'Photo gallery' },
+    group: 'content',
+    pattern: /\b(?:galeri\w*|galler(y|ies)\b)/g,
+    hours: { min: 4, max: 8 },
+    screens: [
+      { pl: 'Siatka zdjęć', en: 'Photo grid' },
+      { pl: 'Powiększenie zdjęcia', en: 'Enlarged photo' },
+    ],
+    edgeCases: [{ pl: 'Pionowe i poziome zdjęcia razem', en: 'Portrait and landscape photos together' }],
+    questions: [
+      {
+        id: 'gallery.panel',
+        text: { pl: 'Czy zdjęcia mają być dodawane w panelu?', en: 'Should photos be added in an admin panel?' },
+        addsWhen: 'yes',
+        hours: 6,
+      },
+    ],
+  },
+  {
+    id: 'offline',
+    name: { pl: 'Działanie offline', en: 'Offline mode' },
+    group: 'tech',
+    pattern: /\b(?:offline\b|pwa\b)/g,
+    hours: { min: 10, max: 18 },
+    screens: [
+      { pl: 'Informacja o braku sieci', en: 'Offline notice' },
+      { pl: 'Instalacja na telefonie', en: 'Install on a phone' },
+    ],
+    edgeCases: [{ pl: 'Zmiany zrobione offline na dwóch urządzeniach', en: 'Offline changes made on two devices' }],
+    questions: [
+      {
+        id: 'offline.edit',
+        text: { pl: 'Czy bez sieci trzeba też edytować dane?', en: 'Must data be editable offline?' },
+        addsWhen: 'yes',
+        hours: 14,
+      },
+    ],
+  },
+  {
+    id: 'integrations',
+    name: { pl: 'Integracja z innym systemem', en: 'Integration with another system' },
+    group: 'tech',
+    pattern: /\b(?:integracj\w*|integrat\w*|erp\b|crm\b|webhook\w*)/g,
+    hours: { min: 8, max: 16 },
+    screens: [{ pl: 'Ustawienia połączenia', en: 'Connection settings' }],
+    edgeCases: [
+      { pl: 'Drugi system nie odpowiada', en: 'The other system does not respond' },
+      { pl: 'Limit zapytań', en: 'Request limit' },
+    ],
+    questions: [
+      {
+        id: 'integrations.docs',
+        text: { pl: 'Czy drugi system ma dokumentację API?', en: 'Does the other system have API documentation?' },
+        addsWhen: 'no',
+        hours: 10,
+      },
+    ],
+  },
+  {
+    id: 'analytics',
+    name: { pl: 'Analityka i zgody', en: 'Analytics and consent' },
+    group: 'tech',
+    pattern: /\b(?:analityk\w*|analytics\b|cookies?\b|ciasteczk\w*)/g,
+    hours: { min: 3, max: 6 },
+    screens: [{ pl: 'Okno zgody na cookies', en: 'Cookie consent' }],
+    edgeCases: [{ pl: 'Brak zgody nie może psuć strony', en: 'Declining must not break the page' }],
+    questions: [
+      {
+        id: 'analytics.events',
+        text: { pl: 'Czy trzeba mierzyć własne zdarzenia?', en: 'Do you need custom events?' },
+        addsWhen: 'yes',
+        hours: 4,
       },
     ],
   },

@@ -68,6 +68,7 @@ export function syncHash(): () => void {
       300,
     )
   })
+  if (import.meta.env.MODE === 'preview') stop()
   const onHashChange = () => {
     const scope = fromHash(location.hash)
     if (scope) useStore.getState().open(scope)
