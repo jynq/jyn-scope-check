@@ -47,10 +47,28 @@ $phone: 600px;
 }
 
 html {
+  overflow-y: scroll;
   scroll-padding-bottom: 110px;
 
   &[data-embed] {
     overscroll-behavior: contain;
+
+    @supports not selector(::-webkit-scrollbar) {
+      scrollbar-color: var(--control) var(--card);
+    }
+
+    @media (hover: hover) and (pointer: fine) {
+      &::-webkit-scrollbar {
+        width: 14px;
+        background: var(--card);
+      }
+
+      &::-webkit-scrollbar-thumb {
+        border: 3px solid var(--card);
+        border-radius: 7px;
+        background: var(--control);
+      }
+    }
   }
 }
 
@@ -277,6 +295,7 @@ input[type='search'] {
 }
 
 textarea {
+  min-height: calc(3.1em + 24px);
   resize: vertical;
   field-sizing: content;
 }
@@ -670,5 +689,16 @@ textarea {
   strong {
     display: block;
     font: 700 1.25rem/1.2 var(--display);
+  }
+}
+
+.panel-head {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 16px;
+
+  .link {
+    flex-shrink: 0;
   }
 }

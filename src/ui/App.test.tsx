@@ -150,3 +150,18 @@ it('explains every question', async () => {
   expect(hint).toHaveTextContent('kurtka zimowa')
   expect(screen.getByText('Wyszukiwarka: „Tak” dodaje 32 godz.')).toBeInTheDocument()
 })
+
+it('starts over and can bring the choices back', async () => {
+  expect(screen.queryByRole('button', { name: 'Zacznij od nowa' })).toBeNull()
+  await example()
+  await user.click(radio(/Już jest/))
+  await next()
+  await user.click(button('Zacznij od nowa'))
+  expect(screen.getByRole('heading', { name: 'Co budujemy?' })).toHaveFocus()
+  expect(screen.getByRole('textbox')).toHaveValue('')
+  expect(radio(/Już jest/)).not.toBeChecked()
+
+  await user.click(button('Cofnij'))
+  expect(feature(/^Płatności/)).toBeChecked()
+  expect(total()).toHaveTextContent('od 8200 zł netto')
+})
