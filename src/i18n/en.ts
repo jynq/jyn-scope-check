@@ -97,4 +97,5 @@ export const en: Record<MessageKey, string> = {
   toDark: 'Use the black theme',
   toOtherLang: 'PL: przełącz na polski',
   home: 'JYN, home page',
+  rights: 'All rights reserved.',
 }

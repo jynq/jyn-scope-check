@@ -15,7 +15,7 @@ A client picks a project type and features, answers a few questions and gets a s
 
 ## Embedding
 
-`?embed=<page address>&lang=pl&theme=dark` hides the header and talks to the host page with `postMessage` (`scope-check:ready`, `:submit`, `:close`, `:theme`). Allowed origins are in `src/embed.ts`.
+`?embed=<page address>&lang=pl&theme=dark` hides the header and footer and talks to the host page with `postMessage` (`scope-check:ready`, `:submit`, `:close`, `:theme`). Allowed origins are in `src/embed.ts`.
 
 ## Installation
 

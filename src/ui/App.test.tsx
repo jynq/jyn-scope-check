@@ -1,4 +1,4 @@
-import { render, screen, within } from '@testing-library/react'
+import { render, screen, waitFor, within } from '@testing-library/react'
 import userEvent from '@testing-library/user-event'
 import { beforeEach, expect, it, vi } from 'vitest'
 import { App } from './App'
@@ -157,7 +157,7 @@ it('starts over and can bring the choices back', async () => {
   await user.click(radio(/Już jest/))
   await next()
   await user.click(button('Zacznij od nowa'))
-  expect(screen.getByRole('heading', { name: 'Co budujemy?' })).toHaveFocus()
+  await waitFor(() => expect(screen.getByRole('heading', { name: 'Co budujemy?' })).toHaveFocus())
   expect(screen.getByRole('textbox')).toHaveValue('')
   expect(radio(/Już jest/)).not.toBeChecked()
 

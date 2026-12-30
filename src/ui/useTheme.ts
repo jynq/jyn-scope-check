@@ -1,4 +1,5 @@
 import { useEffect, useState } from 'react'
+import { revealTheme } from './revealTheme'
 import { load, save } from './storage'
 
 export type Theme = 'light' | 'dark'
@@ -21,10 +22,13 @@ export function useTheme() {
     return () => query.removeEventListener('change', onChange)
   }, [])
 
-  const toggle = () => {
+  const toggle = (origin: Element) => {
     const next = theme === 'dark' ? 'light' : 'dark'
     save('theme', next)
-    setTheme(next)
+    revealTheme(origin, () => {
+      document.documentElement.dataset.theme = next
+      setTheme(next)
+    })
   }
   return { theme, toggle }
 }
