@@ -94,6 +94,7 @@ export const pl = {
   toDark: 'Włącz czarny motyw',
   toOtherLang: 'EN: switch to English',
   home: 'JYN, strona główna',
+  rights: 'Wszelkie prawa zastrzeżone.',
 }
 
 export type MessageKey = keyof typeof pl

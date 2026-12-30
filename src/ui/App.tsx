@@ -1,4 +1,5 @@
 import { useEffect, useRef, useState } from 'react'
+import { version } from '../../package.json'
 import { isPickable } from '../core/project'
 import { embed, startEmbed } from '../embed'
 import { Dock } from './Dock'
@@ -12,6 +13,8 @@ import { Steps } from './Steps'
 import { isTouched, openedFromLink, syncHash, useStore } from './store'
 import { useScope } from './useScope'
 import { useT } from './useT'
+
+const YEAR = new Date().getFullYear()
 
 export function App() {
   const { lang, t } = useT()
@@ -80,6 +83,11 @@ export function App() {
           {key === 'result' && <ResultStep scope={scope} />}
         </section>
       </main>
+      {!embed && (
+        <footer className="rights">
+          © {YEAR} Łukasz Filip Jyn. {t('rights')} v{version}
+        </footer>
+      )}
       <Dock scope={scope} step={current} ready={ready} onStep={go} />
     </div>
   )

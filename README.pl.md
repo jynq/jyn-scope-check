@@ -15,11 +15,11 @@ Klient wybiera rodzaj projektu i funkcje, odpowiada na kilka pytań i dostaje za
 
 ## Osadzanie
 
-`?embed=<adres strony>&lang=pl&theme=dark` ukrywa nagłówek i łączy się ze stroną przez `postMessage` (`scope-check:ready`, `:submit`, `:close`, `:theme`). Dozwolone adresy są w `src/embed.ts`.
+`?embed=<adres strony>&lang=pl&theme=dark` ukrywa nagłówek i stopkę oraz łączy się ze stroną przez `postMessage` (`scope-check:ready`, `:submit`, `:close`, `:theme`). Dozwolone adresy są w `src/embed.ts`.
 
 ## Instalacja
 
-Wymaga Node.js 22 or newer.
+Wymaga Node.js 22 lub nowszego.
 
 ```bash
 git clone https://github.com/jynq/jyn-scope-check.git

@@ -19,10 +19,28 @@ export function Header() {
       <button type="button" lang={other} aria-label={t('toOtherLang')} onClick={() => setLang(other)}>
         {other.toUpperCase()}
       </button>
-      <button type="button" aria-label={t(theme === 'dark' ? 'toLight' : 'toDark')} onClick={toggle}>
-        <svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true">
-          <circle cx="12" cy="12" r="9" fill="none" stroke="currentColor" strokeWidth="2" />
-          <path d="M12 3a9 9 0 0 1 0 18z" fill="currentColor" />
+      <button
+        type="button"
+        aria-label={t(theme === 'dark' ? 'toLight' : 'toDark')}
+        onClick={(event) => toggle(event.currentTarget)}
+      >
+        <svg
+          viewBox="0 0 24 24"
+          width="20"
+          height="20"
+          fill="none"
+          stroke="currentColor"
+          strokeWidth="2"
+          aria-hidden="true"
+        >
+          {theme === 'dark' ? (
+            <>
+              <circle cx="12" cy="12" r="4.5" />
+              <path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4" />
+            </>
+          ) : (
+            <path d="M20.5 14.5A8.5 8.5 0 0 1 9.5 3.5a8.5 8.5 0 1 0 11 11Z" />
+          )}
         </svg>
       </button>
     </header>
