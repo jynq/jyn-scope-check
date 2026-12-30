@@ -44,7 +44,6 @@ export const isService = (id: string) => feature(id).group === 'services'
 export const fitsWebsite = (id: string) => WEBSITE_FEATURES.has(id) || isService(id)
 
 export type Selection = {
-  /** Recognised and picked features, without the ones switched off. */
   features: readonly string[]
   kind: ProjectKind | null
   backend: Backend | null
@@ -55,12 +54,10 @@ export type Line = { id: string; range: Range }
 
 export type Quote = {
   kind: ProjectKind
-  /** Null when the scope needs no backend at all. */
   backend: Backend | 'unknown' | null
   lines: Line[]
   total: Range
   raised: boolean
-  /** Features too demanding for the simple backend on offer. Filled only when the backend is to be built. */
   beyondSimpleBackend: string[]
 }
 

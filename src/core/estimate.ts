@@ -1,7 +1,6 @@
 import { feature } from './catalog'
 import type { Answers, Range } from './types'
 
-/** Net hourly rate in PLN, the lowest one from the price list on jyn.com.pl. */
 export const HOURLY_RATE = 100
 
 /**
@@ -22,7 +21,6 @@ export function estimate(ids: readonly string[], answers: Answers): Range {
   return total
 }
 
-/** The lowest price: a starting point, never an offer. */
 export const priceFrom = (range: Range) => range.min * HOURLY_RATE
 
 export const openQuestions = (id: string, answers: Answers) =>

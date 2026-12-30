@@ -1,7 +1,4 @@
-/**
- * Lower case without diacritics. Works on UTF-16 units and keeps the length,
- * so an offset in the folded text points at the same place in the original.
- */
+/** Keeps the string length, so offsets match the original text. */
 export function fold(s: string): string {
   let out = ''
   for (let i = 0; i < s.length; i++) {
@@ -11,7 +8,6 @@ export function fold(s: string): string {
   return out
 }
 
-/** Words of a brief that say nothing about a feature, so they are not reported as unrecognised. Folded. */
 export const FILLER = new Set(
   `albo ale ani aplikacja aplikacje aplikacji aplikacje bardzo bedzie beda chce chcemy chcialbym czyli dla gdzie jest jako jakas jakis
   klient klienta klientow klientom kazdy ktora ktore ktory lub mamy mozna moga moja moje musi nasza nasze nasz nowa nowe nowy oraz osob osoby

@@ -1,8 +1,3 @@
-/**
- * Hand-labelled briefs. `expect` lists what a developer would put in the scope,
- * without "base" and without features added only because another one needs them.
- * Some are here because keywords cannot handle them: they keep the score honest.
- */
 export type Brief = { text: string; expect: string[] }
 
 export const PL: Brief[] = [

@@ -1,4 +1,3 @@
-/** Storage can be blocked (private mode, strict settings). The app works without it. */
 export function load(key: string): string | null {
   try {
     return localStorage.getItem(`jyn-scopecheck.${key}`)

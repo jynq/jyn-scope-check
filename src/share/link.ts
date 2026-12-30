@@ -8,15 +8,13 @@ export type Scope = {
   lang: Lang
   brief: string
   answers: Record<string, Answer>
-  /** Feature ids the visitor switched off. */
   off: string[]
-  /** Feature ids picked by hand. */
   added: string[]
   kind: ProjectKind | null
   backend: Backend | null
 }
 
-/** The scope lives after "#", which browsers never send to a server. */
+/** Browsers never send the part after "#" to a server. */
 export function toHash({ lang, brief, answers, off, added, kind, backend }: Scope): string {
   const params = new URLSearchParams({ lang, brief })
   const answered = (value: Answer) => Object.keys(answers).filter((id) => answers[id] === value)
@@ -33,7 +31,6 @@ export function toHash({ lang, brief, answers, off, added, kind, backend }: Scop
   return `#${params}`
 }
 
-/** A link can be edited by hand, so unknown ids are dropped and a hash with nothing in it is ignored. */
 export function fromHash(hash: string): Scope | null {
   const params = new URLSearchParams(hash.replace(/^#/, ''))
   const brief = params.get('brief')?.slice(0, MAX_BRIEF)

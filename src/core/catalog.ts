@@ -1,9 +1,8 @@
 import type { Feature, Group } from './types'
 
-/** Order of the groups in the picker. */
 export const GROUPS = ['data', 'people', 'sales', 'contact', 'content', 'tech', 'services'] as const satisfies Group[]
 
-/** Hours of one developer. How they were set: docs/pricing.md. Patterns run on folded text (see text.ts). */
+/** Hours of one developer, see docs/pricing.md. Patterns run on folded text. */
 export const CATALOG: readonly Feature[] = [
   {
     id: 'table',
@@ -1403,7 +1402,6 @@ export const CATALOG: readonly Feature[] = [
   },
 ]
 
-/** Always part of a scope once anything else is recognised. */
 export const BASE_ID = 'base'
 export const NEW_APP_ID = 'new-app'
 export const BACKEND_ID = 'backend'

@@ -3,7 +3,6 @@ import { load, save } from './storage'
 
 export type Theme = 'light' | 'dark'
 
-/** The inline script in index.html sets the first theme. This hook reads it and switches it. */
 export function useTheme() {
   const [theme, setTheme] = useState<Theme>(() =>
     document.documentElement.dataset.theme === 'dark' ? 'dark' : 'light',
@@ -13,7 +12,6 @@ export function useTheme() {
     document.documentElement.dataset.theme = theme
   }, [theme])
 
-  // Follow the system until the visitor picks a theme.
   useEffect(() => {
     const query = matchMedia('(prefers-color-scheme: dark)')
     const onChange = (e: MediaQueryListEvent) => {

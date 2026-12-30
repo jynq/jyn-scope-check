@@ -21,16 +21,13 @@ const linked = fromHash(location.hash)
 export const openedFromLink = linked !== null
 
 type Store = Scope & {
-  /** Features switched off because the visitor chose a business website. */
   aside: string[]
-  /** The website page was added by choosing the project type, not by the visitor. */
   autoLanding: boolean
   setLang: (lang: Lang) => void
   setBrief: (brief: string) => void
   startFrom: (brief: string) => void
   setKind: (kind: ProjectKind) => void
   setBackend: (backend: Backend) => void
-  /** Choosing the same answer again clears it. */
   answer: (questionId: string, value: Answer) => void
   toggle: (featureId: string) => void
   open: (scope: Scope) => void
@@ -47,7 +44,6 @@ export const useStore = create<Store>((set) => ({
   autoLanding: false,
   setLang: (lang) => {
     save('lang', lang)
-    // An untouched example changes language too. The visitor's own words never do.
     set((s) => {
       const example = EXAMPLES[s.lang].indexOf(s.brief)
       return { lang, brief: example < 0 ? s.brief : EXAMPLES[lang][example] }
@@ -96,12 +92,11 @@ export const useStore = create<Store>((set) => ({
 export const isTouched = (s: Store) =>
   [s.brief, s.kind, s.backend, s.added.length, s.off.length, Object.keys(s.answers).length].some(Boolean)
 
-/** Keeps the address in step with the scope, so a reload or a copied address brings it back. */
 export function syncHash(): () => void {
   let timer: ReturnType<typeof setTimeout>
   const stop = useStore.subscribe((s) => {
     clearTimeout(timer)
-    // Browsers limit how often the address may change, so typing waits for a pause.
+    // Browsers rate-limit address changes, so typing is debounced.
     timer = setTimeout(
       () => history.replaceState(null, '', s.brief || s.added.length ? toHash(s) : location.pathname + location.search),
       300,

@@ -11,7 +11,6 @@ function score(briefs: Brief[]) {
   const failures: string[] = []
   for (const { text, expect: expected } of briefs) {
     const r = recognize(text)
-    // An added feature counts when expected, and is neutral otherwise: it is explained on screen.
     const got = r.ids.filter((id) => id !== BASE_ID && (!(id in r.addedFor) || expected.includes(id)))
     const extra = got.filter((id) => !expected.includes(id))
     const lost = expected.filter((id) => !got.includes(id))
@@ -32,7 +31,6 @@ it.each([
   console.log(
     `${lang}: exact ${s.exact}/${s.total}, precision ${s.precision.toFixed(2)}, recall ${s.recall.toFixed(2)}\n  ${s.failures.join('\n  ')}`,
   )
-  // A wrong item costs trust more than a missing one, so precision has the higher bar.
   expect(s.precision).toBeGreaterThanOrEqual(0.95)
   expect(s.recall).toBeGreaterThanOrEqual(minRecall)
 })

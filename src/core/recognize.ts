@@ -4,18 +4,15 @@ import { fold, FILLER } from './text'
 export type Mark = { start: number; end: number; negated: boolean }
 
 export type Recognition = {
-  /** Feature ids in catalog order. Empty when nothing was recognised. */
   ids: string[]
-  /** Added feature -> the recognised features that need it. */
   addedFor: Record<string, string[]>
-  /** Features the author explicitly ruled out. */
   excluded: string[]
   marks: Mark[]
   unknown: string[]
 }
 
 const NEGATION = /\b(?:bez|without|no|nie(?! (?:tylko|wiem))|not(?! (?:only|sure))|don.?t)\b/g
-/** A negation reaches across "i" / "and", but stops at punctuation or at a word that starts a new thought. */
+/** A negation spans "i"/"and" but stops at punctuation or a new clause. */
 const NEGATION_ENDS = /[,.;:!?()\n]|\b(?:ale|lecz|z|ze|tylko|but|with|only|plus)\b/
 const NEGATION_MAX_WORDS = 6
 
@@ -30,7 +27,6 @@ function negatedSpans(text: string): [number, number][] {
   })
 }
 
-/** `added` are features picked by hand. They win over a negation in the text. */
 export function recognize(brief: string, added: readonly string[] = []): Recognition {
   const text = fold(brief)
   const negated = negatedSpans(text)
@@ -46,7 +42,6 @@ export function recognize(brief: string, added: readonly string[] = []): Recogni
       ;(isNegated ? excluded : found).add(id)
     }
   }
-  // "No login" wins over another mention of login in the same brief.
   excluded.forEach((id) => found.delete(id))
   for (const id of added) {
     excluded.delete(id)
@@ -65,7 +60,6 @@ export function recognize(brief: string, added: readonly string[] = []): Recogni
   return {
     ids,
     addedFor,
-    // A list that filtering brought back is in the scope, so it is not reported as left out.
     excluded: [...excluded].filter((id) => !(id in addedFor)),
     marks: mergeMarks(marks),
     unknown: unknownWords(brief, text, marks),
